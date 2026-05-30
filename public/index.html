@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AURELIAN | Luxury Event Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "on-background": "#1c1b1b",
+                    "on-tertiary-container": "#47453d",
+                    "surface": "#fcf9f8",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#d4af37",
+                    "on-secondary-container": "#636451",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#313030",
+                    "surface-container-high": "#eae7e7",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary-fixed": "#1b1d0e",
+                    "tertiary-container": "#b7b3a9",
+                    "on-tertiary-fixed": "#1d1c15",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#e9c349",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "surface-bright": "#fcf9f8",
+                    "outline-variant": "#d0c5af",
+                    "tertiary-fixed-dim": "#cbc6bc",
+                    "tertiary": "#615e56",
+                    "on-surface-variant": "#4d4635",
+                    "surface-variant": "#e5e2e1",
+                    "surface-container": "#f0eded",
+                    "background": "#fcf9f8",
+                    "primary": "#735c00",
+                    "on-primary-fixed-variant": "#574500",
+                    "surface-tint": "#735c00",
+                    "inverse-primary": "#e9c349",
+                    "secondary-fixed-dim": "#c8c8b0",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#ffe088",
+                    "secondary-container": "#e1e1c9",
+                    "on-primary-fixed": "#241a00",
+                    "surface-container-low": "#f6f3f2",
+                    "secondary": "#5e604d",
+                    "on-primary-container": "#554300",
+                    "secondary-fixed": "#e4e4cc",
+                    "on-secondary": "#ffffff",
+                    "outline": "#7f7663",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed-variant": "#474836",
+                    "tertiary-fixed": "#e7e2d7",
+                    "on-tertiary-fixed-variant": "#49473f"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+                },
+                "spacing": {
+                    "gutter": "32px",
+                    "margin-mobile": "20px",
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "unit": "8px"
+                },
+                "fontFamily": {
+                    "body-md": ["Manrope"],
+                    "label-sm": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "headline-lg": ["Bodoni Moda"],
+                    "headline-lg-mobile": ["Bodoni Moda"],
+                    "display-lg": ["Bodoni Moda"],
+                    "headline-md": ["Bodoni Moda"]
+                },
+                "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}]
+                }
+            },
+        },
+    }
+  </script>
+
+  <style>
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        overflow-x: clip;
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .gold-glow:hover {
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+    }
+    @keyframes pulse-shimmer {
+        0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+    }
+    .animate-pulse-shimmer {
+        animation: pulse-shimmer 2s infinite;
+    }
+    .parallax-bg {
+        transform: translateY(var(--parallax-offset, 0px));
+        transition: transform 0.1s linear;
+    }
+    .hover-card-depth {
+        transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hover-card-depth:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    /* ─── STICKY CANVAS HERO OVERLAYS & CONTROLS ─── */
+    #frame-canvas {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .vignette-overlay {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle, transparent 20%, rgba(28, 27, 27, 0.4) 70%, rgba(28, 27, 27, 0.85) 100%);
+        pointer-events: none;
+    }
+
+    #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #1c1b1b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 1s ease, visibility 1s;
+    }
+    #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+  </style>
+
+  <style>
+    /* ═══════════ LUXURY DYNAMIC THEME SYSTEM ═══════════ */
+
+    :root {
+        --color-bg-base: #0c0b09;
+        --color-bg-weddings: linear-gradient(175deg, #12110e 0%, #1a1710 50%, #12110e 100%);
+        --color-bg-parties: linear-gradient(175deg, #141210 0%, #1c1914 50%, #141210 100%);
+        --color-bg-sports: linear-gradient(175deg, #080807 0%, #141210 30%, #161410 60%, #080807 100%);
+        --color-bg-contact: #080706;
+        --color-bg-contact-gradient: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(245, 215, 110, 0.08) 0%, transparent 60%);
+        --color-contact-before-bg: linear-gradient(135deg, rgba(8, 7, 6, 0) 0%, rgba(212, 175, 55, 0.08) 25%, rgba(245, 215, 110, 0.18) 45%, rgba(212, 175, 55, 0.08) 65%, rgba(8, 7, 6, 0) 100%);
+        
+        --color-text-primary: #d4af37;
+        --color-text-on-bg: #ede9e0;
+        --color-text-on-surface: #d5d0c6;
+        --color-text-on-surface-variant: #a09882;
+        --color-text-headings: linear-gradient(135deg, #f5d76e 0%, #d4af37 40%, #f5d76e 100%);
+        --color-sports-headings: linear-gradient(135deg, #faf8f2 15%, #f5d76e 50%, #d4af37 85%);
+        
+        --color-nav-bg: rgba(12, 11, 9, 0.92);
+        --color-nav-border: rgba(212, 175, 55, 0.1);
+        --color-nav-text: rgba(237, 233, 224, 0.7);
+        
+        --color-card-bg: rgba(22, 20, 18, 0.8);
+        --color-card-border: rgba(212, 175, 55, 0.15);
+        --color-card-shadow: rgba(0, 0, 0, 0.4);
+        --color-quote-card-bg: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.18) 100%);
+        --color-quote-card-border: rgba(212, 175, 55, 0.3);
+        
+        --color-glass-card-bg: rgba(18, 16, 14, 0.65);
+        --color-glass-card-border: rgba(212, 175, 55, 0.15);
+        
+        --color-footer-bg: linear-gradient(180deg, #1a1810, #0d0c08);
+        --color-footer-border: rgba(255, 255, 255, 0.1);
+        --color-footer-text-muted: rgba(255, 255, 255, 0.3);
+        --color-footer-text-normal: rgba(255, 255, 255, 0.5);
+        
+        --color-diamond-glow: rgba(212, 175, 55, 0.8);
+        --color-ambient-glow-1: rgba(212, 175, 55, 0.03);
+        --color-ambient-glow-2: rgba(212, 175, 55, 0.02);
+    }
+    
+    body.light-theme {
+        --color-bg-base: #faf7f0;
+        --color-bg-weddings: linear-gradient(175deg, #faf7f0 0%, #f3ede0 50%, #faf7f0 100%);
+        --color-bg-parties: linear-gradient(175deg, #fbf9f4 0%, #efeae0 50%, #fbf9f4 100%);
+        --color-bg-sports: linear-gradient(175deg, #faf7f0 0%, #f2ebd9 30%, #ebdcb9 60%, #faf7f0 100%);
+        --color-bg-contact: #faf7f0;
+        --color-bg-contact-gradient: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+        --color-contact-before-bg: linear-gradient(135deg, rgba(250, 247, 240, 0) 0%, rgba(212, 175, 55, 0.15) 25%, rgba(212, 175, 55, 0.28) 45%, rgba(212, 175, 55, 0.15) 65%, rgba(250, 247, 240, 0) 100%);
+        
+        --color-text-primary: #8b6508;
+        --color-text-on-bg: #2a251b;
+        --color-text-on-surface: #3a3325;
+        --color-text-on-surface-variant: #6b604a;
+        --color-text-headings: linear-gradient(135deg, #b8860b 0%, #8b6508 50%, #b8860b 100%);
+        --color-sports-headings: linear-gradient(135deg, #2a251b 15%, #b8860b 50%, #8b6508 85%);
+        
+        --color-nav-bg: rgba(250, 247, 240, 0.94);
+        --color-nav-border: rgba(212, 175, 55, 0.2);
+        --color-nav-text: rgba(42, 37, 27, 0.85);
+        
+        --color-card-bg: rgba(255, 255, 255, 0.85);
+        --color-card-border: rgba(212, 175, 55, 0.25);
+        --color-card-shadow: rgba(42, 37, 27, 0.08);
+        --color-quote-card-bg: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 100%);
+        --color-quote-card-border: rgba(212, 175, 55, 0.35);
+        
+        --color-glass-card-bg: rgba(255, 255, 255, 0.72);
+        --color-glass-card-border: rgba(212, 175, 55, 0.25);
+        
+        --color-footer-bg: linear-gradient(180deg, #f3ede0, #faf7f0);
+        --color-footer-border: rgba(212, 175, 55, 0.2);
+        --color-footer-text-muted: rgba(42, 37, 27, 0.4);
+        --color-footer-text-normal: rgba(42, 37, 27, 0.6);
+        
+        --color-diamond-glow: rgba(184, 134, 11, 0.9);
+        --color-ambient-glow-1: rgba(212, 175, 55, 0.06);
+        --color-ambient-glow-2: rgba(212, 175, 55, 0.04);
+    }
+
+    /* ─── GLOBAL SMOOTH THEME TRANSITION ─── */
+    body {
+        transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+        background-color: var(--color-bg-base) !important;
+    }
+    
+    #weddings, #parties, #sports, #contact, #main-nav, .glass-card, footer, h2, h3, p, span, a, input, textarea, .luxury-diamond {
+        transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                    background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                    border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                    color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* ─── SECTION DYNAMIC GRADIENTS ─── */
+    #weddings {
+        background: var(--color-bg-weddings) !important;
+    }
+    #parties {
+        background: var(--color-bg-parties) !important;
+    }
+    #sports {
+        background: var(--color-bg-sports) !important;
+    }
+    #contact {
+        position: relative !important;
+        background-color: var(--color-bg-contact) !important;
+        background-image: var(--color-bg-contact-gradient) !important;
+        overflow: hidden !important;
+    }
+    #contact::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        background: var(--color-contact-before-bg) !important;
+        background-size: 200% 200% !important;
+        animation: contactShimmer 10s ease infinite !important;
+        pointer-events: none !important;
+        z-index: 1 !important;
+    }
+    #contact::after {
+        content: '' !important;
+        position: absolute !important;
+        inset: 0 !important;
+        opacity: 0.45 !important;
+        background-image: 
+            radial-gradient(circle, rgba(245, 215, 110, 0.6) 0.5px, transparent 1.5px),
+            radial-gradient(circle, rgba(212, 175, 55, 0.5) 0.8px, transparent 2px),
+            radial-gradient(circle, rgba(245, 215, 110, 0.7) 0.6px, transparent 1.8px),
+            radial-gradient(circle, rgba(212, 175, 55, 0.4) 1px, transparent 2.5px) !important;
+        background-size: 160px 160px, 220px 220px, 280px 280px, 340px 340px !important;
+        background-position: 0 0, 40px 60px, 110px 180px, 220px 80px !important;
+        animation: contactSparkle 25s linear infinite !important;
+        pointer-events: none !important;
+        z-index: 2 !important;
+    }
+    #contact footer {
+        position: relative !important;
+        z-index: 10 !important;
+    }
+    .luxury-diamond {
+        width: 8px !important;
+        height: 8px !important;
+        background: var(--color-text-headings) !important;
+        transform: rotate(45deg) !important;
+        box-shadow: 0 0 12px var(--color-diamond-glow) !important;
+    }
+    .animate-scroll-line {
+        animation: scrollLineMove 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+    }
+    @keyframes scrollLineMove {
+        0% { top: -30%; }
+        100% { top: 100%; }
+    }
+    @keyframes contactShimmer {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes contactSparkle {
+        0% {
+            opacity: 0.3;
+            background-position: 0 0, 40px 60px, 110px 180px, 220px 80px;
+        }
+        50% {
+            opacity: 0.6;
+            background-position: 15px -15px, 25px 80px, 120px 160px, 200px 95px;
+        }
+        100% {
+            opacity: 0.3;
+            background-position: 0 0, 40px 60px, 110px 180px, 220px 80px;
+        }
+    }
+
+    /* ─── TEXT COLOR OVERRIDES ─── */
+    #weddings .text-on-background,
+    #parties .text-on-background,
+    #contact .text-on-background {
+        color: var(--color-text-on-bg) !important;
+    }
+    #weddings .text-on-surface,
+    #parties .text-on-surface,
+    #contact .text-on-surface {
+        color: var(--color-text-on-surface) !important;
+    }
+    #weddings .text-on-surface-variant,
+    #parties .text-on-surface-variant,
+    #contact .text-on-surface-variant {
+        color: var(--color-text-on-surface-variant) !important;
+    }
+    #weddings .text-primary,
+    #parties .text-primary,
+    #contact .text-primary {
+        color: var(--color-text-primary) !important;
+    }
+    #weddings h3,
+    #parties h3,
+    #contact h3 {
+        color: var(--color-text-on-bg) !important;
+    }
+    #weddings p,
+    #parties p,
+    #contact p {
+        color: var(--color-text-on-surface-variant) !important;
+    }
+    #weddings h2 + p,
+    #contact .glass-card p {
+        color: var(--color-text-on-surface-variant) !important;
+    }
+
+    /* ─── HEADINGS: GOLD GRADIENTS ─── */
+    #weddings h2,
+    #parties h2,
+    #contact h2 {
+        background: var(--color-text-headings) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+    }
+    #sports h2 {
+        background: var(--color-sports-headings) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+    }
+
+    /* ─── NAVIGATION: DYNAMIC GLASS ─── */
+    #main-nav {
+        border-bottom-color: var(--color-nav-border) !important;
+    }
+    #main-nav .text-on-surface\/85 {
+        color: var(--color-nav-text) !important;
+    }
+    .bg-surface\/90 {
+        background-color: var(--color-nav-bg) !important;
+    }
+    #main-nav.backdrop-blur-xl {
+        border-bottom-color: var(--color-nav-border) !important;
+    }
+    .nav-menu-link {
+        position: relative;
+        color: var(--color-nav-text) !important;
+    }
+    .nav-menu-link.text-primary {
+        color: var(--color-text-primary) !important;
+    }
+    .nav-menu-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #d4af37, #f5d76e);
+        transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-menu-link:hover::after {
+        width: 100%;
+    }
+    .nav-menu-link:hover {
+        color: var(--color-text-primary) !important;
+    }
+
+    /* ─── CARD SURFACES: DYNAMIC BORDERS & BG ─── */
+    #parties .bg-surface-container-lowest {
+        background-color: var(--color-card-bg) !important;
+    }
+    #weddings .border-outline-variant,
+    #parties .border-outline-variant,
+    #contact .border-outline-variant {
+        border-color: var(--color-card-border) !important;
+    }
+    #parties .group.relative {
+        border-color: var(--color-card-border) !important;
+        box-shadow: 0 4px 20px var(--color-card-shadow);
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        background-color: var(--color-card-bg) !important;
+    }
+    #parties .group.relative:hover {
+        border-color: rgba(212, 175, 55, 0.4) !important;
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.1), 0 20px 60px var(--color-card-shadow) !important;
+        transform: translateY(-10px) scale(1.02);
+    }
+    #parties .group:hover .rounded-full {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Wedding section cards */
+    #weddings .hover-card-depth {
+        box-shadow: 0 4px 20px var(--color-card-shadow);
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        background: var(--color-card-bg) !important;
+        border-color: var(--color-card-border) !important;
+    }
+    #weddings .hover-card-depth:hover {
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.12), 0 20px 60px var(--color-card-shadow) !important;
+        transform: translateY(-10px) scale(1.02);
+        border-color: rgba(212, 175, 55, 0.3) !important;
+    }
+    #weddings img:hover {
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35), 0 20px 50px var(--color-card-shadow) !important;
+    }
+
+    /* Wedding quote card */
+    #weddings .border.border-outline-variant:has(.italic) {
+        background: var(--color-quote-card-bg) !important;
+        border-color: var(--color-quote-card-border) !important;
+    }
+    #weddings .border.border-outline-variant:has(.italic) p {
+        color: var(--color-text-primary) !important;
+    }
+
+    /* Sports cards gold hover */
+    #sports .hover-card-depth:hover {
+        box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.2);
+    }
+
+    /* ─── CONTACT FORM: GLASSMORPHIC ─── */
+    #contact .glass-card {
+        background: var(--color-glass-card-bg) !important;
+        backdrop-filter: blur(40px) saturate(1.4) !important;
+        -webkit-backdrop-filter: blur(40px) saturate(1.4) !important;
+        border: 1px solid var(--color-glass-card-border) !important;
+        box-shadow:
+            0 30px 80px var(--color-card-shadow),
+            0 0 0 1px rgba(212, 175, 55, 0.08) inset !important;
+    }
+    #contact input,
+    #contact textarea {
+        color: var(--color-text-on-bg) !important;
+        border-bottom-color: var(--color-card-border) !important;
+    }
+    #contact input::placeholder,
+    #contact textarea::placeholder {
+        color: var(--color-text-on-surface-variant) !important;
+        opacity: 0.6;
+    }
+    #contact input:focus,
+    #contact textarea:focus {
+        border-bottom-color: var(--color-text-primary) !important;
+    }
+    #contact .border-primary {
+        border-color: var(--color-text-primary) !important;
+    }
+    #contact .text-body-lg.text-on-background {
+        color: var(--color-text-on-bg) !important;
+    }
+
+    /* ─── CTA BUTTONS: ANIMATED GOLD SHIMMER ─── */
+    .gradient-btn-gold {
+        background: linear-gradient(135deg, #c5a028 0%, #f5d76e 25%, #d4af37 50%, #b8860b 75%, #d4af37 100%) !important;
+        background-size: 300% 300% !important;
+        animation: btnShimmer 4s ease-in-out infinite;
+        color: #1a1400 !important;
+        font-weight: 700 !important;
+        border: 1px solid rgba(245, 215, 110, 0.4);
+    }
+    .gradient-btn-gold:hover {
+        box-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 0 0 80px rgba(212, 175, 55, 0.2) !important;
+        transform: translateY(-2px);
+    }
+    @keyframes btnShimmer {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* ─── DECORATIVE GOLD DIVIDERS ─── */
+    #weddings::after,
+    #parties::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #d4af37 30%, #f5d76e 50%, #d4af37 70%, transparent);
+        z-index: 25;
+    }
+
+    /* ─── SECTION LABEL ACCENT LINES ─── */
+    #weddings .reveal > span:first-child,
+    #sports .reveal > div > span:first-child {
+        position: relative;
+        padding-left: 52px;
+    }
+    #weddings .reveal > span:first-child::before,
+    #sports .reveal > div > span:first-child::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 2px;
+        background: linear-gradient(90deg, #d4af37, #f5d76e);
+    }
+
+    /* ─── ICON & DETAIL GLOWS ─── */
+    #weddings ul .material-symbols-outlined {
+        filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.4));
+    }
+    #weddings ul li span:last-child {
+        color: var(--color-text-on-surface) !important;
+    }
+    #scroll-hint span.animate-bounce {
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    }
+
+    /* ─── LOADER ─── */
+    #loader {
+        background: linear-gradient(180deg, #0a0908 0%, #141210 100%) !important;
+    }
+
+    /* ─── AMBIENT SUBTLE TEXTURE ─── */
+    #weddings::before,
+    #parties::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 800px 600px at 20% 30%, var(--color-ambient-glow-1), transparent),
+            radial-gradient(ellipse 600px 400px at 80% 70%, var(--color-ambient-glow-2), transparent);
+        pointer-events: none;
+        z-index: 0;
+    }
+    #weddings > *,
+    #parties > * {
+        position: relative;
+        z-index: 1;
+    }
+    
+    /* ─── DYNAMIC FOOTER STYLING ─── */
+    footer {
+        background: var(--color-footer-bg) !important;
+        border-top-color: var(--color-footer-border) !important;
+    }
+    footer a.text-white\/50 {
+        color: var(--color-footer-text-normal) !important;
+    }
+    footer a.text-white\/50:hover {
+        color: var(--color-text-primary) !important;
+    }
+    footer .text-white\/30 {
+        color: var(--color-footer-text-muted) !important;
+    }
+    
+    /* Brand Monogram adjustment */
+    #weddings .reveal .w-14.h-14 {
+        border-color: var(--color-card-border) !important;
+        background: var(--color-card-bg) !important;
+        box-shadow: 0 0 20px var(--color-card-shadow) !important;
+    }
+    #weddings .reveal span.text-\[\#ede9e0\]\/40 {
+        color: var(--color-text-on-surface-variant) !important;
+        opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<script>
+  // Instant theme load to prevent layout flashing
+  (() => {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light-theme');
+      document.documentElement.classList.add('light-theme');
+    }
+  })();
+</script>
+
+<!-- ═══════════ LUXURY PRELOADER ═══════════ -->
+<div id="loader">
+  <div class="text-center mb-10">
+    <div class="font-headline-lg text-primary text-[50px] leading-none mb-2 tracking-tighter" style="font-family: 'Bodoni Moda', serif;">AURELIAN</div>
+    <div class="font-label-sm text-surface/50 text-[10px] tracking-[0.4em] uppercase">Luxury Event Management</div>
+  </div>
+  <div class="w-[200px] h-[1px] bg-surface/10 relative overflow-hidden mb-4">
+    <div class="absolute left-0 top-0 h-full bg-primary-container transition-all duration-300" id="loader-bar" style="width: 0%;"></div>
+  </div>
+  <div class="font-label-sm text-primary-container text-[11px] tracking-widest" id="loader-text">LOADING 0%</div>
+</div>
+
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent border-b border-white/10 px-6 md:px-margin-desktop py-6 flex justify-between items-center transition-all duration-500" id="main-nav">
+  <div class="font-headline-md text-[28px] md:text-headline-md text-primary tracking-tighter cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'});">AURELIAN</div>
+  
+  <div class="hidden md:flex gap-12">
+    <a class="nav-menu-link font-label-sm text-label-sm text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-all duration-300 ease-out" href="#home">Home</a>
+    <a class="nav-menu-link font-label-sm text-label-sm text-on-surface/85 hover:text-primary transition-all duration-300 ease-out" href="#weddings">Weddings</a>
+    <a class="nav-menu-link font-label-sm text-label-sm text-on-surface/85 hover:text-primary transition-all duration-300 ease-out" href="#parties">Parties</a>
+    <a class="nav-menu-link font-label-sm text-label-sm text-on-surface/85 hover:text-primary transition-all duration-300 ease-out" href="#sports">Sports Events</a>
+    <a class="nav-menu-link font-label-sm text-label-sm text-on-surface/85 hover:text-primary transition-all duration-300 ease-out" href="#contact">Contact</a>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <!-- Ambient Audio Toggle -->
+    <button id="audio-toggle" class="flex items-center gap-2 px-3 py-1.5 border border-white/10 rounded-full bg-on-background/20 backdrop-blur-md hover:border-primary-container/40 transition-all text-left">
+      <span class="material-symbols-outlined text-[16px] text-primary-container" id="audio-icon">volume_off</span>
+      <span class="font-label-sm text-[9px] tracking-wider text-surface-container-lowest/80 uppercase" id="audio-status">Mute</span>
+    </button>
+
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="flex items-center justify-center w-9 h-9 rounded-full border border-white/10 bg-on-background/20 backdrop-blur-md hover:border-primary-container/40 transition-all" onclick="toggleTheme();" title="Toggle Light/Dark Theme">
+      <span class="material-symbols-outlined text-[18px] text-primary-container" id="theme-icon">light_mode</span>
+    </button>
+
+    <a href="#contact" class="gradient-btn-gold px-6 md:px-8 py-2.5 font-label-sm text-label-sm uppercase tracking-widest transition-all rounded-sm">
+      Inquire
+    </a>
+  </div>
+</nav>
+
+<!-- Audio Stream Source -->
+<audio id="ambient-audio" loop preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<!-- Hero Section (Scroll Canvas) -->
+<section class="relative w-full" id="home" style="overflow: clip;">
+  <!-- Pinned sticky wrap: keeps viewport locked while user scrolls homeSection height -->
+  <div class="sticky top-0 left-0 w-full h-screen z-10" id="sticky-canvas-wrap" style="overflow: clip;">
+    <canvas id="frame-canvas"></canvas>
+    <div class="vignette-overlay"></div>
+
+    <!-- Story overlay text sequences with custom layout styling -->
+    <div class="absolute inset-0 flex items-center justify-center text-center px-margin-mobile z-20 pointer-events-none">
+      
+      <!-- Story Slide 1 -->
+      <div class="story-content active max-w-4xl" id="story-content-1">
+        <h1 class="font-display-lg text-[40px] md:text-display-lg text-surface-container-lowest mb-6 leading-tight">
+          Turning Moments Into Unforgettable Experiences
+        </h1>
+        <p class="font-body-lg text-body-lg text-surface-container-highest/80 max-w-2xl mx-auto">
+          Luxury weddings, exciting celebrations, and professionally managed sports events curated for the most discerning clients.
+        </p>
+      </div>
+
+      <!-- Story Slide 2 -->
+      <div class="story-content max-w-4xl hidden" id="story-content-2">
+        <h1 class="font-display-lg text-[40px] md:text-display-lg text-surface-container-lowest mb-6 leading-tight">
+          Crafted with Perfection &amp; Elegance
+        </h1>
+        <p class="font-body-lg text-body-lg text-surface-container-highest/80 max-w-2xl mx-auto">
+          We curate immersive environments where every color, light, and texture details an extraordinary story.
+        </p>
+      </div>
+
+      <!-- Story Slide 3 -->
+      <div class="story-content max-w-4xl hidden" id="story-content-3">
+        <h1 class="font-display-lg text-[40px] md:text-display-lg text-surface-container-lowest mb-6 leading-tight">
+          Bespoke Curation for Every Occasion
+        </h1>
+        <p class="font-body-lg text-body-lg text-surface-container-highest/80 max-w-2xl mx-auto">
+          From high-society weddings to high-stakes sports championships, we manage the thrill of every detail.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Scroll HUD elements -->
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 pointer-events-none z-20 transition-opacity duration-500" id="scroll-hint">
+      <span class="font-label-sm text-[10px] tracking-[0.2em] text-surface/60 uppercase">Scroll to Reveal</span>
+      <span class="material-symbols-outlined text-surface-container-lowest opacity-50 animate-bounce">keyboard_double_arrow_down</span>
+    </div>
+
+    <!-- Bottom Left Counter HUD -->
+    <div class="absolute bottom-12 left-6 md:left-margin-desktop z-20 flex items-baseline gap-2 font-headline-md text-surface/80 transition-opacity duration-500" id="frame-counter">
+      <span class="text-[28px] font-bold text-primary-container" id="counter-curr">001</span>
+      <span class="opacity-30 text-[16px]">/</span>
+      <span class="text-[16px]" id="counter-total">120</span>
+    </div>
+
+    <!-- Right progress dot indicators -->
+    <div class="fixed right-6 md:right-12 top-1/2 -translate-y-1/2 flex flex-col gap-4 z-40 pointer-events-auto transition-opacity duration-500" id="progress-dots-wrap">
+      <div class="dot-item group flex items-center justify-end gap-3 cursor-pointer" data-frame="0">
+        <span class="font-label-sm text-[10px] tracking-wider text-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300">The Beginning</span>
+        <div class="dot w-2 h-2 rounded-full bg-surface/50 border border-transparent transition-all duration-300 group-hover:scale-125" id="dot-0"></div>
+      </div>
+      <div class="dot-item group flex items-center justify-end gap-3 cursor-pointer" data-frame="40">
+        <span class="font-label-sm text-[10px] tracking-wider text-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300">Curating Stories</span>
+        <div class="dot w-2 h-2 rounded-full bg-surface/50 border border-transparent transition-all duration-300 group-hover:scale-125" id="dot-1"></div>
+      </div>
+      <div class="dot-item group flex items-center justify-end gap-3 cursor-pointer" data-frame="80">
+        <span class="font-label-sm text-[10px] tracking-wider text-surface opacity-0 group-hover:opacity-100 transition-opacity duration-300">Ultimate Grandeur</span>
+        <div class="dot w-2 h-2 rounded-full bg-surface/50 border border-transparent transition-all duration-300 group-hover:scale-125" id="dot-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Weddings Section (Matches code.html exactly) -->
+<section class="pt-[100px] pb-[160px] bg-surface relative overflow-hidden z-20" id="weddings">
+  <!-- Brand Monogram & Vertical Scroll Guide -->
+  <div class="flex flex-col items-center text-center mb-24 relative z-10 reveal section-observer">
+    <!-- Brand Crest "A" -->
+    <div class="w-14 h-14 rounded-full border border-[#d4af37]/30 flex items-center justify-center mb-6 bg-gradient-to-b from-[#1c1a16] to-[#0c0b09] shadow-[0_0_20px_rgba(212,175,55,0.05)]">
+      <span class="font-headline-lg text-[22px] text-[#d4af37] select-none tracking-normal" style="font-family: 'Bodoni Moda', serif;">A</span>
+    </div>
+    <!-- Brand Tagline -->
+    <span class="text-[#ede9e0]/40 font-label-sm text-[10px] tracking-[0.4em] uppercase mb-4 block">The Aurelian Experience</span>
+    <h3 class="font-headline-md text-[24px] text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e] tracking-wide mb-8" style="font-family: 'Bodoni Moda', serif; font-style: italic;">
+      Curating the Extraordinary
+    </h3>
+    <!-- Pulsing Vertical Line -->
+    <div class="relative h-24 w-[1px] overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#d4af37]/60 via-[#d4af37]/20 to-transparent"></div>
+      <div class="absolute top-0 left-0 w-full h-[30%] bg-gradient-to-b from-transparent via-[#f5d76e] to-transparent animate-scroll-line"></div>
+    </div>
+  </div>
+
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+      <div class="md:col-span-5 reveal section-observer">
+        <span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Curation</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-8 leading-tight">Dream Weddings Crafted with Perfection</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-12 leading-relaxed">
+          From intimate coastal elopements to grand palace celebrations, we orchestrate every detail with cinematic precision and ethereal elegance. Our bespoke approach ensures your love story is told through timeless aesthetics.
+        </p>
+        <ul class="space-y-6">
+          <li class="flex items-center gap-4 group">
+            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">auto_awesome</span>
+            <span class="font-body-md text-body-md text-on-surface">Destination Weddings &amp; Concierge</span>
+          </li>
+          <li class="flex items-center gap-4 group">
+            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">palette</span>
+            <span class="font-body-md text-body-md text-on-surface">Artisanal Stage &amp; Decor Design</span>
+          </li>
+          <li class="flex items-center gap-4 group">
+            <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">restaurant</span>
+            <span class="font-body-md text-body-md text-on-surface">Catering &amp; Sensory Experiences</span>
+          </li>
+        </ul>
+      </div>
+      <div class="md:col-span-7 grid grid-cols-2 gap-4 relative reveal section-observer" style="transition-delay: 200ms;">
+        <div class="space-y-4 pt-12">
+          <img class="w-full h-[400px] object-cover rounded-xl shadow-2xl hover:scale-[1.05] transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkbGkJSp3MEISvRTXjRtEiWQx3eNGNIbWhcHpJ0rRTpzUlDdZb5Y2I6Bzc5n1LvstC8OshqOayQTBYFodvjOSj3fzOTvj6D2nNhgYCNkNLG6THUxjMyJUR3U-bKCKUGEQicT2bzBapWcrbGEr3YDfAFcWZq0R7XxFRRkX_XOOYPPiI90_CEhs4eogVYKfZ78GpmVminPZYH8WDSJA_H5x4sCrMOXhAmaT6UaXm-HtvRn1yL2FMCp1TT-8usioMSHnFV8ZDlXZBrlJg" alt="Wedding Couple Portrait"/>
+        </div>
+        <div class="space-y-4">
+          <div class="h-[250px] bg-primary-container/10 flex items-center justify-center rounded-xl p-8 border border-outline-variant hover-card-depth">
+            <p class="font-headline-md text-headline-md text-primary text-center italic">"The peak of sophistication."</p>
+          </div>
+          <img class="w-full h-[300px] object-cover rounded-xl shadow-2xl hover:scale-[1.05] transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2a9ntibVWUw3FtLiEKQTtD5COc-nXULcgdII8ODasSLpEGvGvPqhhVXlYg6ZAPSNqeum9tU_S6Nd-gv9muJ6uv9rmhtuIxt3kDnfgr6s4z5TrgN_ZeFJ-YUg0kYzC6nN09paqTPEc9n92pULVGE8TMbMuAgSiNokjVnZb45fwKPi_BVY_QDbSzg4AkzU7mfMZdX7NFCkHHit50KzWLwGgMDwTIdrkpsQvpyFKz6LhsTFIwj1xMfLH4VBs0Jtez5d8AyvLE8siFGZ" alt="European Villa wedding reception design"/>
+        </div>
+        <div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(circle,rgba(212,175,55,0.05)_0%,transparent_70%)]"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Party & Celebrations Section (Matches code.html exactly) -->
+<section class="py-[160px] bg-surface-container-low relative z-20" id="parties">
+  <div class="max-w-container-max mx-auto px-margin-desktop">
+    <div class="text-center mb-20 reveal section-observer">
+      <span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Joyous Moments</span>
+      <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Celebrations Filled with Joy</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <!-- Card 1 -->
+      <div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 100ms;">
+        <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+          <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">cake</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] mb-4">Birthday Parties</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Bespoke thematic celebrations for every milestone age.</p>
+        <div class="h-[200px] w-full overflow-hidden rounded-lg">
+          <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATa43qo_8YYtLkczpF7pa-ZD1VcvupGgHZv1oeMHVcx93U_JQfouagSRf-lcN-ZLuoOi_71r2K5XsCdQoWWmV69EDn-V5uCbTWieMry1zUli7gkQ3JLSiGHLD7vyPlNR-TgcHP7zZ3vs4_1h4LnOMLSvyfHB92r3dE_h9RaXBAU1RB7u6rEmjlWGsAy1waKS6l9MTH-6Q_VMmgBMrPukXvr2vRcFocttfxDGHuVqiBm_61jNz_uWcwuiq-Oi5qUwvrjXRzuxU-OLM9" alt="Milestone Birthday Curation"/>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 200ms;">
+        <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+          <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">diversity_1</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] mb-4">Kids Events</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Imaginative, safe, and wildly fun experiences for children.</p>
+        <div class="h-[200px] w-full overflow-hidden rounded-lg">
+          <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNqc7Tpugl_26wMmT4jY70EhEdE06CmpLYtY-fb6M82FU40Eb9gDieSk5YOaakTd2FQkPJ4pGsOc--2enbIVNhsJyMEk_tyJjnLEaiG7Ce62JCHRfYV1JhVd2xq7henc5Ehuz9x1RwWtWEijYz6R3UOzB2BAr3i7XraHrVpwtz-FxOOGK8vq3tWoFdXt3sxjJnRHcxUVsVfLVbAu9jo68OmNa7UK4RikfqVTtwDa2c-keCp8ZV4s9wC_HfWI_4tiDJJZqpg4oEeWFd" alt="Pastel themed children birthday decorations"/>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 300ms;">
+        <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+          <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">apartment</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] mb-4">Corporate Gatherings</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Polished networking and team-building events for excellence.</p>
+        <div class="h-[200px] w-full overflow-hidden rounded-lg">
+          <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvSdYXfa8bU4IHsI0NYtCKsZ6qfkPKdA2Em4zn1GA_KK-pnO0ACEWRqw1gPbQSUAeRJ39zhh0SgNY1qNZvCRZ9jjAYmJZ-hYQB-HUGkJmjdQWgyP5GNE5byvmzR1qfRPDj1x4N-RJuO3aXTeBSx6h2fpIAHyrqcyAxPy8_rXYHvfczGj0Cbw48ax5eTxRiP9u25xm86-gWIw5JM4n9EtoQMjW1jy5i4i34xWftn28FlZQBNvpGCuMSM4M8w66-ORwFItVpfKYbqJGi" alt="Sophisticated rooftop corporate cocktail gathering"/>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 400ms;">
+        <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+          <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">favorite</span>
+        </div>
+        <h3 class="font-headline-md text-[24px] mb-4">Family Events</h3>
+        <p class="font-body-md text-body-md text-on-surface-variant mb-6">Cherishing connections through beautifully curated family socials.</p>
+        <div class="h-[200px] w-full overflow-hidden rounded-lg">
+          <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo1a7oCgdB5-IiKqgf9tswLe-CGmxX0akKZSWRHiFKYjVm4YjWFDvGbv520K0GuERmxDzrD3zWBHW83MkRY8AQRCYbQZVWq2vEAMcJyjMVhKO_piNYBe1R-z98jT7enhz7418oU0rx-bVibuCTuO4cAUxstOJCgCiVcd1GfD0dd6HARjfsJjLnLimUBZT1ZKDAC7Mjjn1E_n2dtlCY48H2W42p8fW4oXeN7bebXkzwyCk-pioilKhuZFsUqocWgcxC7yfiW4GTpjeC" alt="Outdoor garden dinner table curation"/>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bespoke Custom Curation Grid -->
+    <div id="bespoke-curation-section" class="mt-24 hidden">
+      <div class="text-center mb-16">
+        <div class="h-[1px] w-24 mx-auto bg-gradient-to-r from-transparent via-[#d4af37]/60 to-transparent mb-6"></div>
+        <span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Elite Offerings</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Bespoke Curation Catalog</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Discover exclusive venues and custom event curations designed to create a singular expression of luxury.</p>
+      </div>
+      <div id="custom-services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Dynamically rendered custom services go here -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sports Events Section (Matches code.html exactly) -->
+<section class="py-[160px] bg-on-background text-surface relative overflow-hidden z-20" id="sports">
+  <div class="absolute inset-0 opacity-20 pointer-events-none">
+    <div class="absolute top-0 left-0 w-full h-full bg-[linear-gradient(45deg,transparent_25%,rgba(212,175,55,0.05)_50%,transparent_75%)] bg-[length:100px_100px] parallax-bg" data-parallax-speed="0.1"></div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal section-observer">
+      <div class="max-w-2xl">
+        <span class="text-primary-container font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Athleticism</span>
+        <h2 class="font-headline-lg text-headline-lg text-surface mb-6">Managing Sports Events with Energy &amp; Precision</h2>
+        <p class="font-body-md text-body-md text-surface-container-high/60">
+          We bring high-stakes professionalism to the arena. From championship logistics to tournament broadcasting support, we manage the thrill of the game.
+        </p>
+      </div>
+      <div class="hidden md:flex gap-4">
+        <button class="w-12 h-12 rounded-full border border-surface/20 flex items-center justify-center hover:bg-primary-container hover:border-primary-container transition-all" onclick="alert('Previous highlight');"><span class="material-symbols-outlined">west</span></button>
+        <button class="w-12 h-12 rounded-full border border-surface/20 flex items-center justify-center hover:bg-primary-container hover:border-primary-container transition-all" onclick="alert('Next highlight');"><span class="material-symbols-outlined">east</span></button>
+      </div>
+    </div>
+    
+    <!-- Sports Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[700px] reveal section-observer" style="transition-delay: 200ms;">
+      <div class="md:col-span-2 md:row-span-2 relative overflow-hidden group hover-card-depth rounded-xl h-[350px] md:h-auto">
+        <img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxnh3_AdCidpk_lEc9vFbcKOzXiT7q8r2s5G_qYcpYPHliDZCe5u2sNQ9FDPwm69BXGzPm5VyYLz3qHTAXl94MgZDvi_eYS3hzuXmetGTjGmfReHtkJoo4PjZ7nkIg0vrqHoaEThfmrlMocPp1Xs_T0Nkdgmyd8T4H2Z1UGeOnvvVf10rRg1gIdOPpw3LDx0K9v8N_cIxznb3bOc9yWtPjRLuWsvbUG-JXqtWjpUH_EZfdG_Ni2uDwJUOptv7FtsfbfXAnFFsEDaDU" alt="Outdoor Tournament sports collage"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-80"></div>
+        <div class="absolute bottom-8 left-8">
+          <span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold tracking-widest uppercase mb-4 inline-block">Championships</span>
+          <h4 class="font-headline-md text-surface">Outdoor Tournaments</h4>
+        </div>
+      </div>
+      <div class="relative overflow-hidden group hover-card-depth rounded-xl h-[220px] md:h-auto">
+        <img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIaFi_7XAEGhXmviFggvspsKWkxxOHtIRKaN3OYyYX1zhgors-d8T2XV0Pu7AsuiqbUWseZ9jIEhIWa3XjHGZvbGRPMQkhXd7kmzhJrfBQXDLqowbMIOym38US5UdJlIYeGzlYBNEWkQ6q8W7e4t3s1Bx0vwUMvj59vtmtnymPE_V-IkwpZn-smnyAnfmelp3Oz7teT4N0rDX9avqUgOXTwtMS32prJ5kmPFVo6Mb1yYtG9eG7OuRMWpaPG64KcwUJ7rbfmY2vGr_T" alt="Indoor Basketball Arena stadium lighting"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+        <div class="absolute bottom-6 left-6">
+          <h4 class="font-headline-md text-[20px] text-surface">Indoor Sports</h4>
+        </div>
+      </div>
+      <div class="relative overflow-hidden group hover-card-depth rounded-xl h-[220px] md:h-auto">
+        <img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4W3WGVJK8azmVAToO5xlOSsulziM49wiuEoafI8RAY8nlgaLHECF50Oc2AbZuDuWT43NqwWbm1Ae6j9coCDQXNoy6CjjrLoaGZlslGYRwYCoWDiFFbO_QWY1gZxnP4ygRNu4i38D7bbRpip5wKkAQoRTgP1mD6z_-uAeETWdrvwYXwcyK8IlC6RryNdIBW0sHqcpvV6TIql6J_tp59G6XfRwFGpbVGBTznabAnZEvV1VANQc1Yo5V57l3XCc15OKRP-I6YJqfwir6" alt="Track athletes start block sunset run"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+        <div class="absolute bottom-6 left-6">
+          <h4 class="font-headline-md text-[20px] text-surface">Athletic Events</h4>
+        </div>
+      </div>
+      <div class="md:col-span-2 relative overflow-hidden group hover-card-depth rounded-xl h-[250px] md:h-auto">
+        <img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnKdvP19plgCKvBNTgQCP8bLVMT0aYA7vzAFR97SHNHoyzDFxT0aT_rBFy9rX9QVN92F9HQc1niYZxsrgD29NN-v6OWwyM28CMeQvDXWF4NsCR0-7TAJbZ2sYue6MLGIw2oCd6paZcjXIkus9U69gvbRr9VQGItTxq_5wWIAUHmq3Ak52MnpL6hx8Zgl86OAd3b_ac18TpdywszVrUlqAEucPOlhcFmMjAyTFbNhIHEAqQrB-SY_n_4CL1iW6b78ZhBDD0H7mVkBEQ" alt="Rowing team-building activity on lake"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+        <div class="absolute bottom-6 left-6">
+          <h4 class="font-headline-md text-[24px] text-surface">Team Competitions</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact & Footer Section (Matches code.html exactly) -->
+<section class="relative pt-[100px] pb-0 bg-surface overflow-hidden z-20" id="contact">
+  <!-- Elegant Luxury Divider -->
+  <div class="luxury-divider flex items-center justify-center gap-6 mb-20 relative z-10 reveal section-observer">
+    <div class="h-[1px] w-24 md:w-40 bg-gradient-to-r from-transparent to-[#d4af37]/60"></div>
+    <div class="luxury-diamond animate-pulse-shimmer"></div>
+    <div class="h-[1px] w-24 md:w-40 bg-gradient-to-l from-transparent to-[#d4af37]/60"></div>
+  </div>
+
+  <div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+    <div class="glass-card rounded-3xl p-12 md:p-24 shadow-2xl reveal section-observer">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+        <div>
+          <span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Get In Touch</span>
+          <h2 class="font-headline-lg text-headline-lg text-on-background mb-8 leading-tight">Begin Your Journey with AURELIAN</h2>
+          <div class="space-y-12">
+            <div class="flex items-start gap-6">
+              <div class="w-12 h-12 rounded-full border border-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary">call</span>
+              </div>
+              <div>
+                <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Phone</p>
+                <p class="font-body-lg text-body-lg text-on-background">+91 XXXXX XXXXX</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-6">
+              <div class="w-12 h-12 rounded-full border border-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-primary">mail</span>
+              </div>
+              <div>
+                <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Email</p>
+                <p class="font-body-lg text-body-lg text-on-background">yourevent@email.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <form id="inquiry-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Full Name</label>
+              <input id="inquiry-name" name="name" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="John Doe" type="text" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Email Address</label>
+              <input id="inquiry-email" name="email" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="john@example.com" type="email" required/>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Phone Number</label>
+              <input id="inquiry-phone" name="phone" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="+91 98765 43210" type="tel" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Event Category</label>
+              <select id="inquiry-event" name="eventType" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all text-[#ede9e0] bg-[#0c0b09] border-b border-outline-variant cursor-pointer" required>
+                <option value="Wedding" class="bg-[#0c0b09] text-[#ede9e0]">Luxury Wedding</option>
+                <option value="Party" class="bg-[#0c0b09] text-[#ede9e0]">Celebration & Party</option>
+                <option value="Sport" class="bg-[#0c0b09] text-[#ede9e0]">Sports Event</option>
+                <option value="Other" class="bg-[#0c0b09] text-[#ede9e0]" selected>Other Bespoke Event</option>
+              </select>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Message</label>
+            <textarea id="inquiry-message" name="message" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim resize-none" placeholder="Tell us about your vision..." rows="3" required></textarea>
+          </div>
+          <button type="submit" id="inquiry-submit-btn" class="w-full gradient-btn-gold py-5 font-label-sm text-label-sm uppercase tracking-widest transition-all duration-500 flex items-center justify-center gap-2">
+            <span>Send Inquiry</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer class="mt-[160px] border-t border-white/10" style="background: linear-gradient(180deg, #1a1810, #0d0c08);">
+    <div class="max-w-container-max mx-auto px-margin-desktop py-16 flex flex-col md:flex-row justify-between items-center">
+      <div class="font-headline-md text-headline-md mb-8 md:mb-0" style="background: linear-gradient(135deg, #d4af37, #f5d76e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AURELIAN</div>
+      <div class="flex gap-8 mb-8 md:mb-0">
+        <a class="font-body-md text-body-md text-white/50 hover:text-[#d4af37] transition-colors duration-300" href="#">Privacy Policy</a>
+        <a class="font-body-md text-body-md text-white/50 hover:text-[#d4af37] transition-colors duration-300" href="#">Terms of Service</a>
+        <a class="font-body-md text-body-md text-white/50 hover:text-[#d4af37] transition-colors duration-300" href="#">Sustainability</a>
+        <a class="font-body-md text-body-md text-white/50 hover:text-[#d4af37] transition-colors duration-300" href="#">Press</a>
+      </div>
+      <div class="font-body-md text-body-md text-white/30">
+        © 2026 Aurelian Events. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</section>
+
+<!-- Scroll Script -->
+<script>
+  (() => {
+    const TOTAL_FRAMES = 120;
+    const FRAMES_DIR = 'ezgif-33a1849172064bb4-jpg';
+    const SCROLL_SPEED_FACTOR = 16; 
+
+    const canvas = document.getElementById('frame-canvas');
+    const ctx = canvas.getContext('2d');
+    const homeSection = document.getElementById('home');
+    const navBar = document.getElementById('main-nav');
+    
+    // Theme Toggle Functionality
+    const themeIcon = document.getElementById('theme-icon');
+    if (document.body.classList.contains('light-theme')) {
+      if (themeIcon) themeIcon.textContent = 'dark_mode';
+    } else {
+      if (themeIcon) themeIcon.textContent = 'light_mode';
+    }
+
+    window.toggleTheme = () => {
+      const body = document.body;
+      const html = document.documentElement;
+      if (body.classList.contains('light-theme')) {
+        body.classList.remove('light-theme');
+        html.classList.remove('light-theme');
+        if (themeIcon) themeIcon.textContent = 'light_mode';
+        localStorage.setItem('theme', 'dark');
+      } else {
+        body.classList.add('light-theme');
+        html.classList.add('light-theme');
+        if (themeIcon) themeIcon.textContent = 'dark_mode';
+        localStorage.setItem('theme', 'light');
+      }
+    };
+
+    // HUD controls
+    const loader = document.getElementById('loader');
+    const loaderBar = document.getElementById('loader-bar');
+    const loaderText = document.getElementById('loader-text');
+    const counterCurr = document.getElementById('counter-curr');
+    const scrollHint = document.getElementById('scroll-hint');
+    const frameCounter = document.getElementById('frame-counter');
+    const dotsWrap = document.getElementById('progress-dots-wrap');
+
+    // Story Elements
+    const story1 = document.getElementById('story-content-1');
+    const story2 = document.getElementById('story-content-2');
+    const story3 = document.getElementById('story-content-3');
+
+    // Audio Elements
+    const audioToggle = document.getElementById('audio-toggle');
+    const audioStatus = document.getElementById('audio-status');
+    const audioIcon = document.getElementById('audio-icon');
+    const ambientAudio = document.getElementById('ambient-audio');
+
+    // Set scroll container height dynamically
+    homeSection.style.height = `${(TOTAL_FRAMES * SCROLL_SPEED_FACTOR) + window.innerHeight}px`;
+
+    // Preload images into memory
+    const cachedImages = [];
+    let loadedCount = 0;
+
+    const formatNumber = (num) => String(num).padStart(3, '0');
+
+    // Audio toggle
+    let isPlaying = false;
+    audioToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        ambientAudio.pause();
+        audioStatus.textContent = 'Mute';
+        audioIcon.textContent = 'volume_off';
+      } else {
+        ambientAudio.play().then(() => {
+          audioStatus.textContent = 'Playing';
+          audioIcon.textContent = 'volume_up';
+        }).catch(() => console.log("Audio play blocked"));
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Canvas Cover Draw logic with a 3D Cinematic camera zoom out
+    function drawFrameToCanvas(img, progress = 0) {
+      if (!img || !img.complete) return;
+      
+      const canvasWidth = window.innerWidth;
+      const canvasHeight = window.innerHeight;
+      
+      canvas.width = canvasWidth;
+      canvas.height = canvasHeight;
+      
+      const imgWidth = img.naturalWidth;
+      const imgHeight = img.naturalHeight;
+      
+      const scale = Math.max(canvasWidth / imgWidth, canvasHeight / imgHeight);
+      
+      const zoomFactor = 1.08 - (progress * 0.08); 
+      
+      const drawWidth = imgWidth * scale * zoomFactor;
+      const drawHeight = imgHeight * scale * zoomFactor;
+      
+      const drawX = (canvasWidth - drawWidth) / 2;
+      const drawY = (canvasHeight - drawHeight) / 2;
+      
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+      ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
+    }
+
+    // Preload sequence
+    function loadAllAssets() {
+      return new Promise((resolve) => {
+        for (let i = 1; i <= TOTAL_FRAMES; i++) {
+          const img = new Image();
+          img.src = `./${FRAMES_DIR}/ezgif-frame-${formatNumber(i)}.jpg`;
+          
+          img.onload = () => {
+            loadedCount++;
+            const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
+            loaderBar.style.width = `${percent}%`;
+            loaderText.textContent = `LOADING ${percent}%`;
+            
+            if (loadedCount === TOTAL_FRAMES) {
+              setTimeout(() => {
+                loader.classList.add('hidden');
+                resolve();
+              }, 600);
+            }
+          };
+          
+          img.onerror = () => {
+            loadedCount++;
+            if (loadedCount === TOTAL_FRAMES) {
+              loader.classList.add('hidden');
+              resolve();
+            }
+          };
+          
+          cachedImages.push(img);
+        }
+      });
+    }
+
+    // Smooth Frame Interpolation values
+    let currentFrameIndex = 0;
+    let targetFrameIndex = 0;
+    let targetProgress = 0;
+    let currentProgress = 0;
+
+    // Handle Scroll Trigger
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      const maxScroll = homeSection.scrollHeight - window.innerHeight;
+      
+      // Calculate progress relative to home height
+      targetProgress = Math.max(0, Math.min(1, scrollY / maxScroll));
+      targetFrameIndex = Math.min(TOTAL_FRAMES - 1, Math.floor(targetProgress * TOTAL_FRAMES));
+
+      // Navbar scroll style
+      if (scrollY > 60) {
+        navBar.classList.add('py-4', 'bg-surface/90', 'shadow-sm', 'backdrop-blur-xl');
+        navBar.classList.remove('py-6', 'bg-transparent');
+      } else {
+        navBar.classList.add('py-6', 'bg-transparent');
+        navBar.classList.remove('py-4', 'bg-surface/90', 'shadow-sm', 'backdrop-blur-xl');
+      }
+
+      // Fade out HUD features when scrolled past canvas
+      if (scrollY > maxScroll - 100) {
+        dotsWrap.classList.add('opacity-0', 'pointer-events-none');
+        frameCounter.classList.add('opacity-0');
+      } else {
+        dotsWrap.classList.remove('opacity-0', 'pointer-events-none');
+        frameCounter.classList.remove('opacity-0');
+      }
+
+      // Scroll hint mouse fade
+      if (scrollY > 50) {
+        scrollHint.classList.add('opacity-0');
+      } else {
+        scrollHint.classList.remove('opacity-0');
+      }
+
+      // Sync active side dots & story slides based on progress
+      document.querySelectorAll('.dot').forEach(d => d.classList.remove('bg-primary-container', 'scale-125'));
+      
+      if (targetProgress < 0.35) {
+        document.getElementById('dot-0').classList.add('bg-primary-container', 'scale-125');
+        
+        const opacity = 1 - (targetProgress / 0.35);
+        story1.style.opacity = opacity;
+        story1.style.transform = `translateY(-${targetProgress * 100}px)`;
+        story1.classList.remove('hidden');
+        story2.classList.add('hidden');
+        story3.classList.add('hidden');
+      } else if (targetProgress >= 0.35 && targetProgress < 0.75) {
+        document.getElementById('dot-1').classList.add('bg-primary-container', 'scale-125');
+        
+        const rangeProgress = (targetProgress - 0.35) / 0.4;
+        const opacity = Math.sin(rangeProgress * Math.PI);
+        story2.style.opacity = opacity;
+        story2.style.transform = `translateY(${(1 - rangeProgress) * 60 - 30}px)`;
+        
+        story1.classList.add('hidden');
+        story2.classList.remove('hidden');
+        story3.classList.add('hidden');
+      } else {
+        document.getElementById('dot-2').classList.add('bg-primary-container', 'scale-125');
+        
+        const rangeProgress = (targetProgress - 0.75) / 0.25;
+        const opacity = Math.min(1, rangeProgress * 1.5);
+        story3.style.opacity = opacity;
+        story3.style.transform = `translateY(${(1 - rangeProgress) * 60}px)`;
+        
+        story1.classList.add('hidden');
+        story2.classList.add('hidden');
+        story3.classList.remove('hidden');
+      }
+
+      // Navbar links active styling
+      const sections = document.querySelectorAll('section');
+      let currentSectionId = 'home';
+      
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        const height = sec.offsetHeight;
+        if (scrollY >= top && scrollY < top + height) {
+          currentSectionId = sec.getAttribute('id');
+        }
+      });
+
+      document.querySelectorAll('.nav-menu-link').forEach(link => {
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+          link.classList.remove('text-on-surface/85');
+        } else {
+          link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'pb-1');
+          link.classList.add('text-on-surface/85');
+        }
+      });
+    }
+
+    // Smooth frame render loop with lerped zoom animation
+    function renderLoop() {
+      const frameDiff = targetFrameIndex - currentFrameIndex;
+      const progressDiff = targetProgress - currentProgress;
+      
+      if (Math.abs(frameDiff) > 0.05) {
+        currentFrameIndex += frameDiff * 0.15;
+        currentProgress += progressDiff * 0.15;
+        const roundedIndex = Math.round(currentFrameIndex);
+        
+        if (cachedImages[roundedIndex]) {
+          drawFrameToCanvas(cachedImages[roundedIndex], currentProgress);
+          counterCurr.textContent = formatNumber(roundedIndex + 1);
+        }
+      } else {
+        currentFrameIndex = targetFrameIndex;
+        currentProgress = targetProgress;
+        const roundedIndex = Math.round(currentFrameIndex);
+        if (cachedImages[roundedIndex]) {
+          drawFrameToCanvas(cachedImages[roundedIndex], currentProgress);
+          counterCurr.textContent = formatNumber(roundedIndex + 1);
+        }
+      }
+      
+      requestAnimationFrame(renderLoop);
+    }
+
+    // Side dot click navigators
+    document.querySelectorAll('.dot-item').forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetFrame = parseInt(dot.getAttribute('data-frame'), 10);
+        const maxScroll = homeSection.scrollHeight - window.innerHeight;
+        const targetScrollY = (targetFrame / TOTAL_FRAMES) * maxScroll;
+        
+        window.scrollTo({
+          top: targetScrollY,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Resize handler
+    window.addEventListener('resize', () => {
+      const indexToDraw = Math.round(currentFrameIndex);
+      if (cachedImages[indexToDraw]) {
+        drawFrameToCanvas(cachedImages[indexToDraw], currentProgress);
+      }
+    });
+
+    // Load assets first, then run loop and set events
+    loadAllAssets().then(() => {
+      drawFrameToCanvas(cachedImages[0], 0);
+      requestAnimationFrame(renderLoop);
+      window.addEventListener('scroll', handleScroll, { passive: true });
+    });
+  })();
+
+  // Intersection Observer for Reveal Animations
+  const revealCallback = (entries, observer) => {
+      entries.forEach(entry => {
+          if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+          }
+      });
+  };
+
+  const revealObserver = new IntersectionObserver(revealCallback, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+  });
+
+  document.querySelectorAll('.section-observer').forEach(el => {
+      revealObserver.observe(el);
+  });
+
+  // Parallax Effect
+  window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallaxElements = document.querySelectorAll('.parallax-bg');
+      
+      parallaxElements.forEach(el => {
+          const speed = el.getAttribute('data-parallax-speed') || 0.1;
+          const offset = scrolled * speed;
+          el.style.setProperty('--parallax-offset', `${offset}px`);
+      });
+  });
+
+  // Smooth Scroll Link Handler
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+              target.scrollIntoView({
+                  behavior: 'smooth'
+              });
+          }
+      });
+  });
+
+  // ═══════════════ LUXURY API INTEGRATION & TOAST SYSTEM ═══════════════
+
+  function showToast(message, isSuccess = true) {
+    let container = document.getElementById('toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toast-container';
+      container.className = 'fixed bottom-8 right-8 z-50 flex flex-col gap-4 max-w-sm w-full px-4 md:px-0';
+      document.body.appendChild(container);
+    }
+    
+    const toast = document.createElement('div');
+    toast.className = `glass-card p-6 rounded-xl border shadow-2xl transform translate-y-10 opacity-0 transition-all duration-500 flex items-start gap-4 ${
+      isSuccess ? 'border-[#d4af37]/30' : 'border-red-500/30'
+    }`;
+    
+    toast.innerHTML = `
+      <span class="material-symbols-outlined text-[24px] ${isSuccess ? 'text-primary' : 'text-red-500'}">
+        ${isSuccess ? 'check_circle' : 'error'}
+      </span>
+      <div class="flex-1">
+        <p class="font-label-sm text-[10px] uppercase tracking-wider ${isSuccess ? 'text-primary' : 'text-red-500'} font-bold mb-1">
+          ${isSuccess ? 'Aurelian Concierge' : 'Notice'}
+        </p>
+        <p class="font-body-md text-[13px] text-on-surface-variant">${message}</p>
+      </div>
+      <button onclick="this.parentElement.remove()" class="text-on-surface-variant/40 hover:text-on-surface-variant transition-colors">
+        <span class="material-symbols-outlined text-[16px]">close</span>
+      </button>
+    `;
+    
+    container.appendChild(toast);
+    setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
+    setTimeout(() => {
+      toast.classList.add('translate-y-10', 'opacity-0');
+      setTimeout(() => toast.remove(), 500);
+    }, 6000);
+  }
+
+  // Handle Inquiry Form Submission
+  const form = document.getElementById('inquiry-form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('inquiry-submit-btn');
+      const originalText = btn.innerHTML;
+      
+      btn.disabled = true;
+      btn.innerHTML = `
+        <svg class="animate-spin h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <span>Curating Inquiry...</span>
+      `;
+      
+      const name = document.getElementById('inquiry-name').value;
+      const email = document.getElementById('inquiry-email').value;
+      const phone = document.getElementById('inquiry-phone').value;
+      const eventType = document.getElementById('inquiry-event').value;
+      const message = document.getElementById('inquiry-message').value;
+      
+      try {
+        const response = await fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, eventType, message }),
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showToast(result.message || 'Inquiry successfully transmitted!', true);
+          form.reset();
+        } else {
+          showToast(result.error || 'Failed to submit inquiry.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error. Please try again later.', false);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+  }
+
+  // Load Bespoke Custom Services from Database
+  async function loadCustomServices() {
+    const grid = document.getElementById('custom-services-grid');
+    const section = document.getElementById('bespoke-curation-section');
+    if (!grid || !section) return;
+    
+    try {
+      const res = await fetch('/api/services');
+      const data = await res.json();
+      
+      if (data.success && data.services && data.services.length > 0) {
+        grid.innerHTML = '';
+        data.services.forEach((service, index) => {
+          const delay = (index + 1) * 100;
+          const card = document.createElement('div');
+          card.className = `group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal active`;
+          card.style.transitionDelay = `${delay}ms`;
+          card.innerHTML = `
+            <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+              <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">
+                ${service.category === 'Wedding' ? 'favorite' : service.category === 'Sport' ? 'sports_score' : 'auto_awesome'}
+              </span>
+            </div>
+            <h3 class="font-headline-md text-[24px] mb-4">${service.title}</h3>
+            <span class="px-2 py-0.5 border border-primary/30 text-primary font-label-sm text-[9px] rounded uppercase tracking-widest inline-block mb-4">${service.category} Curation</span>
+            <p class="font-body-md text-body-md text-on-surface-variant mb-6">${service.description}</p>
+            <div class="h-[200px] w-full overflow-hidden rounded-lg">
+              <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="${service.image}" alt="${service.title}"/>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+        section.classList.remove('hidden');
+      }
+    } catch (err) {
+      console.error('Error fetching custom services:', err);
+    }
+  }
+
+  // Trigger loading custom catalog
+  loadCustomServices();
+</script>
+</body>
+</html>

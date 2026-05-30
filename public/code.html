@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURELIAN | Luxury Event Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1c1b1b",
+                        "on-tertiary-container": "#47453d",
+                        "surface": "#fcf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#d4af37",
+                        "on-secondary-container": "#636451",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#313030",
+                        "surface-container-high": "#eae7e7",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-fixed": "#1b1d0e",
+                        "tertiary-container": "#b7b3a9",
+                        "on-tertiary-fixed": "#1d1c15",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#e9c349",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "outline-variant": "#d0c5af",
+                        "tertiary-fixed-dim": "#cbc6bc",
+                        "tertiary": "#615e56",
+                        "on-surface-variant": "#4d4635",
+                        "surface-variant": "#e5e2e1",
+                        "surface-container": "#f0eded",
+                        "background": "#fcf9f8",
+                        "primary": "#735c00",
+                        "on-primary-fixed-variant": "#574500",
+                        "surface-tint": "#735c00",
+                        "inverse-primary": "#e9c349",
+                        "secondary-fixed-dim": "#c8c8b0",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffe088",
+                        "secondary-container": "#e1e1c9",
+                        "on-primary-fixed": "#241a00",
+                        "surface-container-low": "#f6f3f2",
+                        "secondary": "#5e604d",
+                        "on-primary-container": "#554300",
+                        "secondary-fixed": "#e4e4cc",
+                        "on-secondary": "#ffffff",
+                        "outline": "#7f7663",
+                        "on-surface": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#474836",
+                        "tertiary-fixed": "#e7e2d7",
+                        "on-tertiary-fixed-variant": "#49473f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "32px",
+                        "margin-mobile": "20px",
+                        "container-max": "1440px",
+                        "margin-desktop": "80px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg": ["Bodoni Moda"],
+                        "headline-lg-mobile": ["Bodoni Moda"],
+                        "display-lg": ["Bodoni Moda"],
+                        "headline-md": ["Bodoni Moda"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["80px", {"lineHeight": "90px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        }
+        @keyframes pulse-shimmer {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        .animate-pulse-shimmer {
+            animation: pulse-shimmer 2s infinite;
+        }
+        .parallax-bg {
+            transform: translateY(var(--parallax-offset, 0px));
+            transition: transform 0.1s linear;
+        }
+        .hover-card-depth {
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hover-card-depth:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl border-b border-white/10 px-margin-desktop py-6 flex justify-between items-center max-w-container-max mx-auto transition-all duration-500" id="main-nav">
+<div class="font-headline-md text-headline-md text-primary tracking-tighter cursor-pointer">AURELIAN</div>
+<div class="hidden md:flex gap-12">
+<a class="font-label-sm text-label-sm text-primary font-bold border-b-2 border-primary pb-1 hover:text-primary transition-all duration-300 ease-out" href="#">Home</a>
+<a class="font-label-sm text-label-sm text-on-surface/80 hover:text-primary transition-all duration-300 ease-out" href="#weddings">Weddings</a>
+<a class="font-label-sm text-label-sm text-on-surface/80 hover:text-primary transition-all duration-300 ease-out" href="#parties">Parties</a>
+<a class="font-label-sm text-label-sm text-on-surface/80 hover:text-primary transition-all duration-300 ease-out" href="#sports">Sports Events</a>
+<a class="font-label-sm text-label-sm text-on-surface/80 hover:text-primary transition-all duration-300 ease-out" href="#contact">Contact</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-8 py-2 font-label-sm text-label-sm uppercase tracking-widest hover:opacity-90 scale-102 transition-all gold-glow">
+        Inquire
+    </button>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-on-background">
+<img class="w-full h-full object-cover opacity-40 scale-105 parallax-bg" data-alt="A grand, cinematic view of a luxury ballroom setting with hundreds of flickering candles, massive crystal chandeliers, and long tables draped in cream linens. The atmosphere is ethereal and deeply sophisticated with high-end photographic grain and a moody, warm golden lighting scheme that evokes timeless exclusivity and high-society events." data-parallax-speed="0.2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeEpmeS4GAlHBZ2kjfh_fxXE57AcyfEDXkee6vWEH-Rtft0ncjj1lnR_cZj2IfRlwZg7gTIftOh3a8paBQyovC6E54RoFs9rd2SUv1diz81QPqWAyQHcyLoVQjBngjRQfYrY3e2erPMxf3NIjDgkPE3v4_h4uvi_uHZxOrGkPKY55mybAHTIxQlboV6uJKihI8RcYFvjZKgDI_WIWsRq97jOJI3izmmI0lZs212jN5wlAbZ-WaZFH9ZT6zshU33xiEVZWBCoaaHURu"/>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-5xl">
+<h1 class="font-display-lg text-display-lg text-surface-container-lowest mb-6 leading-tight">
+            Turning Moments Into Unforgettable Experiences
+        </h1>
+<p class="font-body-lg text-body-lg text-surface-container-highest/80 mb-12 max-w-2xl mx-auto">
+            Luxury weddings, exciting celebrations, and professionally managed sports events curated for the most discerning clients.
+        </p>
+<div class="flex justify-center gap-6">
+<a class="bg-primary-container text-on-primary-container px-10 py-4 font-label-sm text-label-sm uppercase tracking-widest gold-glow transition-all animate-pulse-shimmer inline-block" href="#weddings">
+                Explore Events
+            </a>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-surface-container-lowest opacity-50">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Weddings Section -->
+<section class="py-[160px] bg-surface relative overflow-hidden" id="weddings">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5 reveal section-observer">
+<span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Curation</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8 leading-tight">Dream Weddings Crafted with Perfection</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-12 leading-relaxed">
+                    From intimate coastal elopements to grand palace celebrations, we orchestrate every detail with cinematic precision and ethereal elegance. Our bespoke approach ensures your love story is told through timeless aesthetics.
+                </p>
+<ul class="space-y-6">
+<li class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">auto_awesome</span>
+<span class="font-body-md text-body-md text-on-surface">Destination Weddings &amp; Concierge</span>
+</li>
+<li class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">palette</span>
+<span class="font-body-md text-body-md text-on-surface">Artisanal Stage &amp; Decor Design</span>
+</li>
+<li class="flex items-center gap-4 group">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">restaurant</span>
+<span class="font-body-md text-body-md text-on-surface">Catering &amp; Sensory Experiences</span>
+</li>
+</ul>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-4 relative reveal section-observer" style="transition-delay: 200ms;">
+<div class="space-y-4 pt-12">
+<img class="w-full h-[400px] object-cover rounded-xl shadow-2xl hover:scale-[1.05] transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkbGkJSp3MEISvRTXjRtEiWQx3eNGNIbWhcHpJ0rRTpzUlDdZb5Y2I6Bzc5n1LvstC8OshqOayQTBYFodvjOSj3fzOTvj6D2nNhgYCNkNLG6THUxjMyJUR3U-bKCKUGEQicT2bzBapWcrbGEr3YDfAFcWZq0R7XxFRRkX_XOOYPPiI90_CEhs4eogVYKfZ78GpmVminPZYH8WDSJA_H5x4sCrMOXhAmaT6UaXm-HtvRn1yL2FMCp1TT-8usioMSHnFV8ZDlXZBrlJg"/>
+</div>
+<div class="space-y-4">
+<div class="h-[250px] bg-primary-container/10 flex items-center justify-center rounded-xl p-8 border border-outline-variant hover-card-depth">
+<p class="font-headline-md text-headline-md text-primary text-center italic">"The peak of sophistication."</p>
+</div>
+<img class="w-full h-[300px] object-cover rounded-xl shadow-2xl hover:scale-[1.05] transition-transform duration-700" data-alt="A high-angle photo of an exquisitely decorated wedding reception in a historical European villa garden. The scene features long wooden tables with tall golden candelabras, white peonies, and delicate glassware under a canopy of fairy lights. The lighting is warm and golden, creating a romantic, cinematic glow against the twilight sky." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2a9ntibVWUw3FtLiEKQTtD5COc-nXULcgdII8ODasSLpEGvGvPqhhVXlYg6ZAPSNqeum9tU_S6Nd-gv9muJ6uv9rmhtuIxt3kDnfgr6s4z5TrgN_ZeFJ-YUg0kYzC6nN09paqTPEc9n92pULVGE8TMbMuAgSiNokjVnZb45fwKPi_BVY_QDbSzg4AkzU7mfMZdX7NFCkHHit50KzWLwGgMDwTIdrkpsQvpyFKz6LhsTFIwj1xMfLH4VBs0Jtez5d8AyvLE8siFGZ"/>
+</div>
+<div class="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(circle,rgba(212,175,55,0.05)_0%,transparent_70%)]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Party & Celebrations Section -->
+<section class="py-[160px] bg-surface-container-low relative" id="parties">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-20 reveal section-observer">
+<span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Joyous Moments</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Celebrations Filled with Joy</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Card 1 -->
+<div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 100ms;">
+<div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">cake</span>
+</div>
+<h3 class="font-headline-md text-[24px] mb-4">Birthday Parties</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Bespoke thematic celebrations for every milestone age.</p>
+<div class="h-[200px] w-full overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATa43qo_8YYtLkczpF7pa-ZD1VcvupGgHZv1oeMHVcx93U_JQfouagSRf-lcN-ZLuoOi_71r2K5XsCdQoWWmV69EDn-V5uCbTWieMry1zUli7gkQ3JLSiGHLD7vyPlNR-TgcHP7zZ3vs4_1h4LnOMLSvyfHB92r3dE_h9RaXBAU1RB7u6rEmjlWGsAy1waKS6l9MTH-6Q_VMmgBMrPukXvr2vRcFocttfxDGHuVqiBm_61jNz_uWcwuiq-Oi5qUwvrjXRzuxU-OLM9"/>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 200ms;">
+<div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">diversity_1</span>
+</div>
+<h3 class="font-headline-md text-[24px] mb-4">Kids Events</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Imaginative, safe, and wildly fun experiences for children.</p>
+<div class="h-[200px] w-full overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Vibrant and joyful birthday celebration for children, featuring colorful balloons in soft pastel tones, a whimsical stage setup with floating decorations, and warm ambient lighting. The style is high-end and polished, focusing on the magical atmosphere of childhood wonder and luxury event planning." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNqc7Tpugl_26wMmT4jY70EhEdE06CmpLYtY-fb6M82FU40Eb9gDieSk5YOaakTd2FQkPJ4pGsOc--2enbIVNhsJyMEk_tyJjnLEaiG7Ce62JCHRfYV1JhVd2xq7henc5Ehuz9x1RwWtWEijYz6R3UOzB2BAr3i7XraHrVpwtz-FxOOGK8vq3tWoFdXt3sxjJnRHcxUVsVfLVbAu9jo68OmNa7UK4RikfqVTtwDa2c-keCp8ZV4s9wC_HfWI_4tiDJJZqpg4oEeWFd"/>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 300ms;">
+<div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">apartment</span>
+</div>
+<h3 class="font-headline-md text-[24px] mb-4">Corporate Gatherings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Polished networking and team-building events for excellence.</p>
+<div class="h-[200px] w-full overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="A sophisticated rooftop corporate networking event at sunset. Guests are silhouetted against a golden-hour city skyline. The venue features minimal glass furniture, white floral accents, and subtle accent lighting that highlights the modern, professional, and upscale mood of a high-stakes business social." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvSdYXfa8bU4IHsI0NYtCKsZ6qfkPKdA2Em4zn1GA_KK-pnO0ACEWRqw1gPbQSUAeRJ39zhh0SgNY1qNZvCRZ9jjAYmJZ-hYQB-HUGkJmjdQWgyP5GNE5byvmzR1qfRPDj1x4N-RJuO3aXTeBSx6h2fpIAHyrqcyAxPy8_rXYHvfczGj0Cbw48ax5eTxRiP9u25xm86-gWIw5JM4n9EtoQMjW1jy5i4i34xWftn28FlZQBNvpGCuMSM4M8w66-ORwFItVpfKYbqJGi"/>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal section-observer" style="transition-delay: 400ms;">
+<div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">favorite</span>
+</div>
+<h3 class="font-headline-md text-[24px] mb-4">Family Events</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Cherishing connections through beautifully curated family socials.</p>
+<div class="h-[200px] w-full overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="An elegant outdoor garden dinner party for an extended family. Long farmhouse tables are decorated with eucalyptus runners and simple white candles. The late afternoon sun filters through ancient oak trees, creating a warm, hazy, nostalgic light-mode aesthetic that celebrates luxury in simplicity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo1a7oCgdB5-IiKqgf9tswLe-CGmxX0akKZSWRHiFKYjVm4YjWFDvGbv520K0GuERmxDzrD3zWBHW83MkRY8AQRCYbQZVWq2vEAMcJyjMVhKO_piNYBe1R-z98jT7enhz7418oU0rx-bVibuCTuO4cAUxstOJCgCiVcd1GfD0dd6HARjfsJjLnLimUBZT1ZKDAC7Mjjn1E_n2dtlCY48H2W42p8fW4oXeN7bebXkzwyCk-pioilKhuZFsUqocWgcxC7yfiW4GTpjeC"/>
+</div>
+</div>
+    </div>
+    
+    <!-- Bespoke Custom Curation Grid -->
+    <div id="bespoke-curation-section" class="mt-24 hidden">
+      <div class="text-center mb-16">
+        <div class="h-[1px] w-24 mx-auto bg-gradient-to-r from-transparent via-[#d4af37]/60 to-transparent mb-6"></div>
+        <span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Elite Offerings</span>
+        <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Bespoke Curation Catalog</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto">Discover exclusive venues and custom event curations designed to create a singular expression of luxury.</p>
+      </div>
+      <div id="custom-services-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Dynamically rendered custom services go here -->
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Sports Events Section -->
+<section class="py-[160px] bg-on-background text-surface relative overflow-hidden" id="sports">
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<div class="absolute top-0 left-0 w-full h-full bg-[linear-gradient(45deg,transparent_25%,rgba(212,175,55,0.05)_50%,transparent_75%)] bg-[length:100px_100px] parallax-bg" data-parallax-speed="0.1"></div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8 reveal section-observer">
+<div class="max-w-2xl">
+<span class="text-primary-container font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Athleticism</span>
+<h2 class="font-headline-lg text-headline-lg text-surface mb-6">Managing Sports Events with Energy &amp; Precision</h2>
+<p class="font-body-md text-body-md text-surface-container-high/60">
+                    We bring high-stakes professionalism to the arena. From championship logistics to tournament broadcasting support, we manage the thrill of the game.
+                </p>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="w-12 h-12 rounded-full border border-surface/20 flex items-center justify-center hover:bg-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined">west</span></button>
+<button class="w-12 h-12 rounded-full border border-surface/20 flex items-center justify-center hover:bg-primary-container hover:border-primary-container transition-all"><span class="material-symbols-outlined">east</span></button>
+</div>
+</div>
+<!-- Sports Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-[700px] reveal section-observer" style="transition-delay: 200ms;">
+<div class="md:col-span-2 md:row-span-2 relative overflow-hidden group hover-card-depth">
+<img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxnh3_AdCidpk_lEc9vFbcKOzXiT7q8r2s5G_qYcpYPHliDZCe5u2sNQ9FDPwm69BXGzPm5VyYLz3qHTAXl94MgZDvi_eYS3hzuXmetGTjGmfReHtkJoo4PjZ7nkIg0vrqHoaEThfmrlMocPp1Xs_T0Nkdgmyd8T4H2Z1UGeOnvvVf10rRg1gIdOPpw3LDx0K9v8N_cIxznb3bOc9yWtPjRLuWsvbUG-JXqtWjpUH_EZfdG_Ni2uDwJUOptv7FtsfbfXAnFFsEDaDU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-80"></div>
+<div class="absolute bottom-8 left-8">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold tracking-widest uppercase mb-4 inline-block">Championships</span>
+<h4 class="font-headline-md text-surface">Outdoor Tournaments</h4>
+</div>
+</div>
+<div class="relative overflow-hidden group hover-card-depth">
+<img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" data-alt="A dynamic, wide-angle interior shot of a high-end indoor basketball stadium. The floor is polished to a mirror shine, reflecting the bright studio stadium lights. The atmosphere is charged with professional energy, featuring a modern, dark aesthetic with vibrant primary yellow accents in the team branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIaFi_7XAEGhXmviFggvspsKWkxxOHtIRKaN3OYyYX1zhgors-d8T2XV0Pu7AsuiqbUWseZ9jIEhIWa3XjHGZvbGRPMQkhXd7kmzhJrfBQXDLqowbMIOym38US5UdJlIYeGzlYBNEWkQ6q8W7e4t3s1Bx0vwUMvj59vtmtnymPE_V-IkwpZn-smnyAnfmelp3Oz7teT4N0rDX9avqUgOXTwtMS32prJ5kmPFVo6Mb1yYtG9eG7OuRMWpaPG64KcwUJ7rbfmY2vGr_T"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-md text-[20px] text-surface">Indoor Sports</h4>
+</div>
+</div>
+<div class="relative overflow-hidden group hover-card-depth">
+<img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" data-alt="An artistic, motion-blur shot of professional track athletes at the starting block during a sunset race. The lighting is dramatic and silhouettes the athletes against a burning orange sky. The visual style is gritty yet premium, capturing the raw energy and elite nature of professional athletic competition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4W3WGVJK8azmVAToO5xlOSsulziM49wiuEoafI8RAY8nlgaLHECF50Oc2AbZuDuWT43NqwWbm1Ae6j9coCDQXNoy6CjjrLoaGZlslGYRwYCoWDiFFbO_QWY1gZxnP4ygRNu4i38D7bbRpip5wKkAQoRTgP1mD6z_-uAeETWdrvwYXwcyK8IlC6RryNdIBW0sHqcpvV6TIql6J_tp59G6XfRwFGpbVGBTznabAnZEvV1VANQc1Yo5V57l3XCc15OKRP-I6YJqfwir6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-md text-[20px] text-surface">Athletic Events</h4>
+</div>
+</div>
+<div class="md:col-span-2 relative overflow-hidden group hover-card-depth">
+<img class="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105" data-alt="A group of corporate executives engaged in a team-building rowing competition on a pristine lake at dawn. The morning mist rises from the water, and the soft blue lighting creates a calm yet focused atmosphere. The focus is on precision, teamwork, and high-end outdoor activity event management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnKdvP19plgCKvBNTgQCP8bLVMT0aYA7vzAFR97SHNHoyzDFxT0aT_rBFy9rX9QVN92F9HQc1niYZxsrgD29NN-v6OWwyM28CMeQvDXWF4NsCR0-7TAJbZ2sYue6MLGIw2oCd6paZcjXIkus9U69gvbRr9VQGItTxq_5wWIAUHmq3Ak52MnpL6hx8Zgl86OAd3b_ac18TpdywszVrUlqAEucPOlhcFmMjAyTFbNhIHEAqQrB-SY_n_4CL1iW6b78ZhBDD0H7mVkBEQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-background to-transparent opacity-60"></div>
+<div class="absolute bottom-6 left-6">
+<h4 class="font-headline-md text-[24px] text-surface">Team Competitions</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Footer Section -->
+<section class="relative pt-[160px] pb-0 bg-surface overflow-hidden" id="contact">
+<div class="max-w-container-max mx-auto px-margin-desktop relative z-10">
+<div class="glass-card rounded-3xl p-12 md:p-24 shadow-2xl reveal section-observer">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-20">
+<div>
+<span class="text-primary font-label-sm text-label-sm tracking-[0.3em] uppercase block mb-4">Get In Touch</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-8 leading-tight">Begin Your Journey with AURELIAN</h2>
+<div class="space-y-12">
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-full border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Phone</p>
+<p class="font-body-lg text-body-lg text-on-background">+91 XXXXX XXXXX</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<div class="w-12 h-12 rounded-full border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-1">Email</p>
+<p class="font-body-lg text-body-lg text-on-background">yourevent@email.com</p>
+</div>
+</div>
+</div>
+</div>
+        <form id="inquiry-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Full Name</label>
+              <input id="inquiry-name" name="name" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="John Doe" type="text" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Email Address</label>
+              <input id="inquiry-email" name="email" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="john@example.com" type="email" required/>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Phone Number</label>
+              <input id="inquiry-phone" name="phone" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim" placeholder="+91 98765 43210" type="tel" required/>
+            </div>
+            <div class="space-y-1">
+              <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Event Category</label>
+              <select id="inquiry-event" name="eventType" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all text-on-background bg-background border-b border-outline-variant cursor-pointer" required>
+                <option value="Wedding" class="bg-background text-on-background">Luxury Wedding</option>
+                <option value="Party" class="bg-background text-on-background">Celebration & Party</option>
+                <option value="Sport" class="bg-background text-on-background">Sports Event</option>
+                <option value="Other" class="bg-background text-on-background" selected>Other Bespoke Event</option>
+              </select>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-label-sm uppercase text-on-surface-variant">Message</label>
+            <textarea id="inquiry-message" name="message" class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-primary focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-surface-dim resize-none" placeholder="Tell us about your vision..." rows="3" required></textarea>
+          </div>
+          <button type="submit" id="inquiry-submit-btn" class="w-full bg-on-background text-surface py-5 font-label-sm text-label-sm uppercase tracking-widest hover:bg-primary transition-all duration-500 gold-glow flex items-center justify-center gap-2">
+            <span>Send Inquiry</span>
+          </button>
+        </form>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="mt-[160px] bg-surface-container-lowest border-t border-outline-variant">
+<div class="max-w-container-max mx-auto px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center">
+<div class="font-headline-md text-headline-md text-primary mb-8 md:mb-0">AURELIAN</div>
+<div class="flex gap-8 mb-8 md:mb-0">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Sustainability</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Press</a>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant opacity-80">
+                © 2024 Aurelian Events. All rights reserved.
+            </div>
+</div>
+</footer>
+</section>
+<script>
+    // Intersection Observer for Reveal Animations
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Optional: stop observing once revealed
+                // observer.unobserve(entry.target);
+            }
+        });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    });
+
+    document.querySelectorAll('.section-observer').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // Parallax Effect
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxElements = document.querySelectorAll('.parallax-bg');
+        
+        parallaxElements.forEach(el => {
+            const speed = el.getAttribute('data-parallax-speed') || 0.1;
+            const offset = scrolled * speed;
+            el.style.setProperty('--parallax-offset', `${offset}px`);
+        });
+    });
+
+    // Navbar scroll behavior
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('main-nav');
+        if (window.scrollY > 50) {
+            nav.classList.add('py-4', 'bg-surface/90', 'shadow-sm');
+            nav.classList.remove('py-6', 'bg-transparent');
+        } else {
+            nav.classList.add('py-6', 'bg-transparent');
+            nav.classList.remove('py-4', 'bg-surface/90', 'shadow-sm');
+        }
+    });
+
+    // Smooth Scroll Fallback (if browser doesn't support CSS smooth scroll)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // ═══════════════ LUXURY API INTEGRATION & TOAST SYSTEM ═══════════════
+
+    function showToast(message, isSuccess = true) {
+      let container = document.getElementById('toast-container');
+      if (!container) {
+        container = document.createElement('div');
+        container.id = 'toast-container';
+        container.className = 'fixed bottom-8 right-8 z-50 flex flex-col gap-4 max-w-sm w-full px-4 md:px-0';
+        document.body.appendChild(container);
+      }
+      
+      const toast = document.createElement('div');
+      toast.className = `glass-card p-6 rounded-xl border shadow-2xl transform translate-y-10 opacity-0 transition-all duration-500 flex items-start gap-4 ${
+        isSuccess ? 'border-[#d4af37]/30' : 'border-red-500/30'
+      }`;
+      
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-[24px] ${isSuccess ? 'text-primary' : 'text-red-500'}">
+          ${isSuccess ? 'check_circle' : 'error'}
+        </span>
+        <div class="flex-1">
+          <p class="font-label-sm text-[10px] uppercase tracking-wider ${isSuccess ? 'text-primary' : 'text-red-500'} font-bold mb-1">
+            ${isSuccess ? 'Aurelian Concierge' : 'Notice'}
+          </p>
+          <p class="font-body-md text-[13px] text-on-surface-variant">${message}</p>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-on-surface-variant/40 hover:text-on-surface-variant transition-colors">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      `;
+      
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 500);
+      }, 6000);
+    }
+
+    // Handle Inquiry Form Submission
+    const form = document.getElementById('inquiry-form');
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('inquiry-submit-btn');
+        const originalText = btn.innerHTML;
+        
+        btn.disabled = true;
+        btn.innerHTML = `
+          <svg class="animate-spin h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <span>Curating Inquiry...</span>
+        `;
+        
+        const name = document.getElementById('inquiry-name').value;
+        const email = document.getElementById('inquiry-email').value;
+        const phone = document.getElementById('inquiry-phone').value;
+        const eventType = document.getElementById('inquiry-event').value;
+        const message = document.getElementById('inquiry-message').value;
+        
+        try {
+          const response = await fetch('/api/inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, phone, eventType, message }),
+          });
+          
+          const result = await response.json();
+          
+          if (response.ok) {
+            showToast(result.message || 'Inquiry successfully transmitted!', true);
+            form.reset();
+          } else {
+            showToast(result.error || 'Failed to submit inquiry.', false);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('Connection error. Please try again later.', false);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      });
+    }
+
+    // Load Bespoke Custom Services from Database
+    async function loadCustomServices() {
+      const grid = document.getElementById('custom-services-grid');
+      const section = document.getElementById('bespoke-curation-section');
+      if (!grid || !section) return;
+      
+      try {
+        const res = await fetch('/api/services');
+        const data = await res.json();
+        
+        if (data.success && data.services && data.services.length > 0) {
+          grid.innerHTML = '';
+          data.services.forEach((service, index) => {
+            const delay = (index + 1) * 100;
+            const card = document.createElement('div');
+            card.className = `group relative bg-surface-container-lowest p-8 rounded-xl border border-outline-variant hover-card-depth reveal active`;
+            card.style.transitionDelay = `${delay}ms`;
+            card.innerHTML = `
+              <div class="w-16 h-16 bg-primary-container/10 flex items-center justify-center rounded-full mb-8 group-hover:bg-primary-container transition-colors duration-500">
+                <span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">
+                  ${service.category === 'Wedding' ? 'favorite' : service.category === 'Sport' ? 'sports_score' : 'auto_awesome'}
+                </span>
+              </div>
+              <h3 class="font-headline-md text-[24px] mb-4">${service.title}</h3>
+              <span class="px-2 py-0.5 border border-primary/30 text-primary font-label-sm text-[9px] rounded uppercase tracking-widest inline-block mb-4">${service.category} Curation</span>
+              <p class="font-body-md text-body-md text-on-surface-variant mb-6">${service.description}</p>
+              <div class="h-[200px] w-full overflow-hidden rounded-lg">
+                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" src="${service.image}" alt="${service.title}"/>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+          section.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Error fetching custom services:', err);
+      }
+    }
+
+    // Trigger loading custom catalog
+    loadCustomServices();
+</script>
+</body></html>

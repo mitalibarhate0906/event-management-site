@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>AURELIAN | Administrative Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+        theme: {
+            extend: {
+                "colors": {
+                    "on-background": "#1c1b1b",
+                    "surface": "#fcf9f8",
+                    "primary-container": "#d4af37",
+                    "background": "#0c0b09",
+                    "primary": "#735c00"
+                },
+                "fontFamily": {
+                    "body-md": ["Manrope"],
+                    "label-sm": ["Manrope"],
+                    "headline-lg": ["Bodoni Moda"],
+                    "headline-md": ["Bodoni Moda"]
+                }
+            }
+        }
+    }
+  </script>
+
+  <style>
+    body {
+        background-color: #0c0b09;
+        color: #ede9e0;
+        overflow-x: hidden;
+    }
+    .glass-card {
+        background: rgba(25, 23, 20, 0.7);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    .gold-glow:hover {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+    }
+    .gradient-btn-gold {
+        background: linear-gradient(135deg, #c5a028 0%, #f5d76e 50%, #b8860b 100%);
+        color: #1a1400;
+        font-weight: 700;
+        border: 1px solid rgba(245, 215, 110, 0.4);
+    }
+    .gradient-btn-gold:hover {
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+        transform: translateY(-1px);
+    }
+    /* Scrollbars styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0c0b09;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="font-body-md min-h-screen relative">
+
+  <!-- Ambient Luxury Glows -->
+  <div class="absolute -z-10 top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+    <div class="absolute top-[10%] left-[20%] w-[300px] h-[300px] rounded-full bg-[#d4af37]/5 blur-[120px]"></div>
+    <div class="absolute bottom-[20%] right-[15%] w-[400px] h-[400px] rounded-full bg-[#f5d76e]/3 blur-[150px]"></div>
+  </div>
+
+  <!-- ══════════════════ AUTHENTICATION MODULE ══════════════════ -->
+  <div id="auth-panel" class="min-h-screen flex items-center justify-center px-4 relative z-20">
+    <div class="glass-card max-w-md w-full p-10 rounded-2xl shadow-2xl border border-[#d4af37]/20 relative overflow-hidden">
+      <!-- Top Crest logo -->
+      <div class="text-center mb-10">
+        <div class="w-14 h-14 rounded-full border border-[#d4af37]/35 flex items-center justify-center mb-6 mx-auto bg-gradient-to-b from-[#1c1a16] to-[#0c0b09] shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+          <span class="font-headline-lg text-[22px] text-[#d4af37] select-none tracking-normal" style="font-family: 'Bodoni Moda', serif;">A</span>
+        </div>
+        <h1 class="font-headline-md text-[30px] text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e] tracking-wider mb-2" style="font-family: 'Bodoni Moda', serif;">AURELIAN</h1>
+        <p class="font-label-sm text-[10px] tracking-[0.4em] uppercase text-[#ede9e0]/40">Administrative Portal</p>
+      </div>
+
+      <!-- Auth Error Callout -->
+      <div id="auth-error-box" class="mb-6 p-4 rounded-lg bg-red-950/40 border border-red-500/20 text-red-300 text-sm hidden">
+        Invalid credentials or unauthorized access.
+      </div>
+
+      <form id="auth-form" class="space-y-6">
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Email Address</label>
+          <input id="auth-email" type="email" placeholder="concierge@aurelian.com" class="w-full bg-transparent border-0 border-b border-[#d4af37]/20 focus:border-[#d4af37] focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-[#ede9e0]/20" required />
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Password</label>
+          <input id="auth-password" type="password" placeholder="••••••••" class="w-full bg-transparent border-0 border-b border-[#d4af37]/20 focus:border-[#d4af37] focus:ring-0 px-0 py-3 text-body-md transition-all placeholder:text-[#ede9e0]/20" required />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="w-full gradient-btn-gold py-4 text-xs font-label-sm uppercase tracking-[0.2em] rounded-sm transition-all duration-500 mt-6">
+          Access Controls
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════ DASHBOARD WORKSPACE ══════════════════ -->
+  <div id="dashboard-panel" class="hidden min-h-screen flex flex-col relative z-10">
+    <!-- Navbar Header -->
+    <nav class="w-full border-b border-[#d4af37]/10 bg-black/40 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-md sticky top-0 z-30">
+      <div class="flex items-center gap-4">
+        <div class="font-headline-md text-[24px] text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e] tracking-wider" style="font-family: 'Bodoni Moda', serif;">AURELIAN</div>
+        <span class="text-[9px] border border-[#d4af37]/40 px-2 py-0.5 rounded text-[#d4af37] font-label-sm tracking-widest uppercase">Admin</span>
+      </div>
+      
+      <div class="flex items-center gap-6">
+        <span id="user-greeting" class="hidden md:inline font-label-sm text-xs text-[#ede9e0]/70">Welcome, Administrator</span>
+        <button onclick="handleLogout()" class="flex items-center gap-2 border border-red-500/30 px-4 py-2 rounded-sm text-xs font-label-sm uppercase text-red-400 hover:bg-red-500/10 transition-all tracking-wider">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          Logout
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Panel Grid -->
+    <div class="max-w-7xl w-full mx-auto px-6 py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Side Tab Selectors -->
+      <div class="lg:col-span-3 flex flex-col gap-3">
+        <button onclick="switchTab('inquiries')" id="tab-inquiries-btn" class="w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined">mail</span>
+            <span class="font-label-sm text-sm font-bold uppercase tracking-wider">Inquiry Inbox</span>
+          </div>
+          <span id="inquiry-count-badge" class="bg-[#d4af37] text-black font-bold px-2.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+
+        <button onclick="switchTab('services')" id="tab-services-btn" class="w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined">design_services</span>
+            <span class="font-label-sm text-sm font-bold uppercase tracking-wider">Service Catalog</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Tab Working Space -->
+      <div class="lg:col-span-9">
+        
+        <!-- ════ INQUIRY INBOX PANEL ════ -->
+        <div id="panel-inquiries" class="space-y-6">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-4">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide text-[#ede9e0]" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Customer Curation Requests</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Review luxury event planning requests submitted through the portal.</p>
+            </div>
+            <button onclick="loadInquiries()" class="w-10 h-10 rounded-full border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors" title="Reload Inquiries">
+              <span class="material-symbols-outlined text-[20px] text-[#d4af37]">refresh</span>
+            </button>
+          </div>
+
+          <!-- Inquiry Dynamic Cards Container -->
+          <div id="inquiries-container" class="space-y-4">
+            <!-- Loading Indicator -->
+            <div class="glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
+              <div class="animate-pulse flex flex-col items-center">
+                <span class="material-symbols-outlined text-[48px] text-[#d4af37]/40 mb-3 animate-spin">refresh</span>
+                <p class="font-label-sm text-[11px] tracking-widest uppercase">Fetching Curation Inbox...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ SERVICE CATALOG PANEL ════ -->
+        <div id="panel-services" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-4">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide text-[#ede9e0]" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Service Catalog</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Configure active event showcases displayed on the homepage.</p>
+            </div>
+            <button onclick="toggleServiceForm(true)" class="gradient-btn-gold px-5 py-2.5 rounded-sm text-xs font-label-sm uppercase tracking-wider flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">add_circle</span>
+              Add Service
+            </button>
+          </div>
+
+          <!-- SERVICE CREATOR INLINE FORM -->
+          <div id="service-form-panel" class="glass-card p-8 rounded-xl border border-[#d4af37]/30 hidden">
+            <h3 id="form-title" class="font-headline-md text-xl text-[#d4af37] mb-6">Create Luxury Event</h3>
+            
+            <form id="service-form" class="space-y-6">
+              <input type="hidden" id="service-id" />
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-1">
+                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Service Title</label>
+                  <input id="service-title-input" type="text" placeholder="E.g., Ethereal Seaside Matrimony" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+                </div>
+                <div class="space-y-1">
+                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Showcase Category</label>
+                  <select id="service-category-input" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Party">Party</option>
+                    <option value="Sport">Sport</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="space-y-1">
+                <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Curation Description</label>
+                <textarea id="service-desc-input" placeholder="Outline the thematic curation, design philosophy, and artistic value..." rows="3" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37] resize-none" required></textarea>
+              </div>
+
+              <!-- Media Cloudinary Uploader -->
+              <div class="space-y-2">
+                <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Media Showcase (Image)</label>
+                <div class="flex flex-col md:flex-row gap-4 items-center">
+                  <div class="w-full flex-1">
+                    <input id="service-image-file" type="file" accept="image/*" onchange="uploadMediaFile()" class="hidden" />
+                    <button type="button" onclick="document.getElementById('service-image-file').click()" class="w-full border border-dashed border-[#d4af37]/30 rounded-lg p-5 flex flex-col items-center justify-center bg-black/20 hover:bg-[#d4af37]/5 transition-all text-[#ede9e0]/60 hover:text-[#ede9e0]">
+                      <span id="upload-icon" class="material-symbols-outlined text-[32px] text-[#d4af37] mb-2">cloud_upload</span>
+                      <span id="upload-text" class="text-xs font-label-sm uppercase tracking-widest">Select Image Asset</span>
+                    </button>
+                  </div>
+                  
+                  <div class="w-full md:w-[150px] h-[100px] border border-[#d4af37]/20 rounded bg-black/40 flex items-center justify-center overflow-hidden">
+                    <img id="service-image-preview" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover opacity-60" />
+                  </div>
+                </div>
+                <input id="service-image-url" type="hidden" required />
+              </div>
+
+              <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
+                <button type="button" onclick="toggleServiceForm(false)" class="border border-[#ede9e0]/30 px-6 py-3 rounded-sm text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:bg-[#ede9e0]/10">
+                  Cancel
+                </button>
+                <button type="submit" class="gradient-btn-gold px-8 py-3 rounded-sm text-xs font-label-sm uppercase tracking-wider">
+                  Save Curation
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Services Grid Container -->
+          <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Loading Indicator -->
+            <div class="col-span-2 glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
+              <div class="animate-pulse flex flex-col items-center">
+                <span class="material-symbols-outlined text-[48px] text-[#d4af37]/40 mb-3 animate-spin">refresh</span>
+                <p class="font-label-sm text-[11px] tracking-widest uppercase">Syncing Catalog...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast System -->
+  <div id="toast-container" class="fixed bottom-8 right-8 z-50 flex flex-col gap-4 max-w-sm w-full px-4 md:px-0"></div>
+
+  <!-- ══════════════════ CORE CONTROLLER SCRIPTS ══════════════════ -->
+  <script>
+    const API_BASE = '/api';
+    let CURRENT_TAB = 'inquiries';
+    let AUTH_TOKEN = null;
+
+    // Toast Notice dispatch
+    function showToast(message, isSuccess = true) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `glass-card p-6 rounded-xl border shadow-2xl transform translate-y-10 opacity-0 transition-all duration-500 flex items-start gap-4 ${
+        isSuccess ? 'border-[#d4af37]/30' : 'border-red-500/30'
+      }`;
+      
+      toast.innerHTML = `
+        <span class="material-symbols-outlined text-[24px] ${isSuccess ? 'text-[#d4af37]' : 'text-red-500'}">
+          ${isSuccess ? 'check_circle' : 'error'}
+        </span>
+        <div class="flex-1">
+          <p class="font-label-sm text-[10px] uppercase tracking-wider ${isSuccess ? 'text-[#d4af37]' : 'text-red-500'} font-bold mb-1">
+            ${isSuccess ? 'System Alert' : 'Notice'}
+          </p>
+          <p class="font-body-md text-[13px] text-[#ede9e0]/70">${message}</p>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-[#ede9e0]/40 hover:text-[#ede9e0] transition-colors">
+          <span class="material-symbols-outlined text-[16px]">close</span>
+        </button>
+      `;
+      
+      container.appendChild(toast);
+      setTimeout(() => toast.classList.remove('translate-y-10', 'opacity-0'), 10);
+      setTimeout(() => {
+        toast.classList.add('translate-y-10', 'opacity-0');
+        setTimeout(() => toast.remove(), 500);
+      }, 5000);
+    }
+
+    // Checking authentication state
+    document.addEventListener('DOMContentLoaded', () => {
+      const storedToken = localStorage.getItem('auth_token');
+      const storedUser = localStorage.getItem('auth_user');
+      
+      if (storedToken && storedUser) {
+        try {
+          AUTH_TOKEN = storedToken;
+          const userObj = JSON.parse(storedUser);
+          if (userObj.role === 'admin') {
+            document.getElementById('user-greeting').textContent = `Welcome, ${userObj.name}`;
+            document.getElementById('auth-panel').classList.add('hidden');
+            document.getElementById('dashboard-panel').classList.remove('hidden');
+            
+            // Trigger loading panel data
+            loadInquiries();
+            loadServices();
+          } else {
+            handleLogout();
+          }
+        } catch (e) {
+          handleLogout();
+        }
+      }
+    });
+
+    // Handle Authentication Login Submission
+    const authForm = document.getElementById('auth-form');
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('auth-submit-btn');
+      const originalText = btn.innerHTML;
+      
+      btn.disabled = true;
+      btn.innerHTML = `
+        <svg class="animate-spin h-4 w-4 text-current mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      `;
+      
+      const email = document.getElementById('auth-email').value;
+      const password = document.getElementById('auth-password').value;
+      const errorBox = document.getElementById('auth-error-box');
+      errorBox.classList.add('hidden');
+      
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.success) {
+          if (data.user.role !== 'admin') {
+            errorBox.textContent = 'Access Restricted: Administrative permissions required.';
+            errorBox.classList.remove('hidden');
+            return;
+          }
+          
+          AUTH_TOKEN = data.token;
+          localStorage.setItem('auth_token', data.token);
+          localStorage.setItem('auth_user', JSON.stringify(data.user));
+          
+          document.getElementById('user-greeting').textContent = `Welcome, ${data.user.name}`;
+          document.getElementById('auth-panel').classList.add('hidden');
+          document.getElementById('dashboard-panel').classList.remove('hidden');
+          showToast('Administrative authorization granted.', true);
+          
+          loadInquiries();
+          loadServices();
+        } else {
+          errorBox.textContent = data.error || 'Invalid credentials provided.';
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error(err);
+        errorBox.textContent = 'Server response error. Verify connection.';
+        errorBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    });
+
+    // Handle Admin Sign Out
+    function handleLogout() {
+      AUTH_TOKEN = null;
+      localStorage.removeItem('auth_token');
+      localStorage.removeItem('auth_user');
+      document.getElementById('dashboard-panel').classList.add('hidden');
+      document.getElementById('auth-panel').classList.remove('hidden');
+      authForm.reset();
+      showToast('Logged out of control center.', true);
+    }
+
+    // Switch Panel Tabs
+    function switchTab(tabName) {
+      CURRENT_TAB = tabName;
+      const btnInquiries = document.getElementById('tab-inquiries-btn');
+      const btnServices = document.getElementById('tab-services-btn');
+      
+      const panelInquiries = document.getElementById('panel-inquiries');
+      const panelServices = document.getElementById('panel-services');
+      
+      if (tabName === 'inquiries') {
+        btnInquiries.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all";
+        btnServices.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all";
+        
+        panelInquiries.classList.remove('hidden');
+        panelServices.classList.add('hidden');
+        loadInquiries();
+      } else {
+        btnServices.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all";
+        btnInquiries.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all";
+        
+        panelServices.classList.remove('hidden');
+        panelInquiries.classList.add('hidden');
+        loadServices();
+      }
+    }
+
+    // ══════════════════ INQUIRIES SUBSYSTEM ══════════════════
+    async function loadInquiries() {
+      const container = document.getElementById('inquiries-container');
+      const badge = document.getElementById('inquiry-count-badge');
+      
+      try {
+        const res = await fetch(`${API_BASE}/inquiries`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        
+        if (res.status === 403) {
+          handleLogout();
+          return;
+        }
+        
+        const data = await res.json();
+        if (data.success && data.inquiries) {
+          badge.textContent = data.inquiries.length;
+          
+          if (data.inquiries.length === 0) {
+            container.innerHTML = `
+              <div class="glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
+                <span class="material-symbols-outlined text-[36px] mb-2 text-[#d4af37]">mail_lock</span>
+                <p class="font-label-sm text-xs tracking-wider uppercase">Curation Inbox Empty</p>
+              </div>
+            `;
+            return;
+          }
+          
+          container.innerHTML = '';
+          data.inquiries.forEach(inquiry => {
+            const dateStr = new Date(inquiry.createdAt).toLocaleDateString('en-US', {
+              year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+            
+            const card = document.createElement('div');
+            card.className = 'glass-card p-6 rounded-xl border border-[#d4af37]/15 hover:border-[#d4af37]/30 transition-all flex flex-col gap-4';
+            card.innerHTML = `
+              <div class="flex flex-wrap justify-between items-start gap-2 border-b border-[#d4af37]/10 pb-3">
+                <div>
+                  <h4 class="font-headline-md text-xl text-[#ede9e0]">${inquiry.name}</h4>
+                  <p class="text-[10px] text-[#ede9e0]/40 uppercase tracking-widest mt-0.5">${dateStr}</p>
+                </div>
+                <span class="px-2.5 py-0.5 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[9px] font-bold rounded uppercase tracking-widest">
+                  ${inquiry.eventType} Request
+                </span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-label-sm">
+                <div class="flex items-center gap-2 text-[#ede9e0]/70">
+                  <span class="material-symbols-outlined text-sm text-[#d4af37]">mail</span>
+                  <a href="mailto:${inquiry.email}" class="hover:text-[#d4af37] transition-colors">${inquiry.email}</a>
+                </div>
+                <div class="flex items-center gap-2 text-[#ede9e0]/70">
+                  <span class="material-symbols-outlined text-sm text-[#d4af37]">phone</span>
+                  <a href="tel:${inquiry.phone}" class="hover:text-[#d4af37] transition-colors">${inquiry.phone}</a>
+                </div>
+              </div>
+              <div class="bg-black/35 rounded-lg p-4 text-xs text-[#ede9e0]/70 italic leading-relaxed border border-[#d4af37]/5">
+                "${inquiry.message.replace(/\n/g, '<br>')}"
+              </div>
+              <div class="flex justify-end border-t border-[#d4af37]/10 pt-3">
+                <button onclick="deleteInquiry('${inquiry._id}')" class="flex items-center gap-1.5 border border-red-500/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">delete</span>
+                  Delete Inquiry
+                </button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing inquiries.', false);
+      }
+    }
+
+    // ══════════════════ SERVICES CATALOG SUBSYSTEM ══════════════════
+    async function loadServices() {
+      const container = document.getElementById('services-container');
+      
+      try {
+        const res = await fetch(`${API_BASE}/services`);
+        const data = await res.json();
+        
+        if (data.success && data.services) {
+          if (data.services.length === 0) {
+            container.innerHTML = `
+              <div class="col-span-2 glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
+                <span class="material-symbols-outlined text-[36px] mb-2 text-[#d4af37]">design_services</span>
+                <p class="font-label-sm text-xs tracking-wider uppercase">Catalog is empty</p>
+              </div>
+            `;
+            return;
+          }
+          
+          container.innerHTML = '';
+          data.services.forEach(service => {
+            const card = document.createElement('div');
+            card.className = 'glass-card p-5 rounded-xl border border-[#d4af37]/15 hover:border-[#d4af37]/35 transition-all flex flex-col justify-between';
+            card.innerHTML = `
+              <div class="space-y-4">
+                <div class="h-[160px] w-full overflow-hidden rounded bg-black/40 border border-[#d4af37]/10">
+                  <img src="${service.image}" class="w-full h-full object-cover opacity-80" alt="${service.title}" />
+                </div>
+                <div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-[9px] border border-[#d4af37]/45 px-2 py-0.5 rounded text-[#d4af37] font-bold uppercase tracking-widest">
+                      ${service.category}
+                    </span>
+                  </div>
+                  <h4 class="font-headline-md text-xl text-[#ede9e0] mt-2">${service.title}</h4>
+                  <p class="text-xs text-[#ede9e0]/60 line-clamp-3 mt-2 leading-relaxed">${service.description}</p>
+                </div>
+              </div>
+              <div class="flex justify-end gap-3 mt-6 border-t border-[#d4af37]/10 pt-4">
+                <button onclick="editService('${service._id}', '${escapeHtml(service.title)}', '${service.category}', '${escapeHtml(service.description)}', '${service.image}')" class="flex items-center gap-1.5 border border-[#d4af37]/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">edit</span>
+                  Edit
+                </button>
+                <button onclick="deleteService('${service._id}')" class="flex items-center gap-1.5 border border-red-500/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">
+                  <span class="material-symbols-outlined text-[14px]">delete</span>
+                  Delete
+                </button>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing catalog.', false);
+      }
+    }
+
+    // Toggle service creator form
+    function toggleServiceForm(show, serviceObj = null) {
+      const panel = document.getElementById('service-form-panel');
+      const form = document.getElementById('service-form');
+      const formTitle = document.getElementById('form-title');
+      
+      if (show) {
+        form.reset();
+        document.getElementById('service-id').value = '';
+        document.getElementById('service-image-url').value = '';
+        document.getElementById('service-image-preview').src = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800';
+        document.getElementById('upload-text').textContent = 'Select Image Asset';
+        document.getElementById('upload-icon').textContent = 'cloud_upload';
+        
+        if (serviceObj) {
+          formTitle.textContent = 'Edit Luxury Curation';
+          document.getElementById('service-id').value = serviceObj.id;
+          document.getElementById('service-title-input').value = serviceObj.title;
+          document.getElementById('service-category-input').value = serviceObj.category;
+          document.getElementById('service-desc-input').value = serviceObj.description;
+          document.getElementById('service-image-url').value = serviceObj.image;
+          document.getElementById('service-image-preview').src = serviceObj.image;
+          document.getElementById('upload-text').textContent = 'Replace Image Asset';
+        } else {
+          formTitle.textContent = 'Create Luxury Event';
+        }
+        
+        panel.classList.remove('hidden');
+        panel.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        panel.classList.add('hidden');
+        form.reset();
+      }
+    }
+
+    // Upload Media Stream to Cloudinary
+    async function uploadMediaFile() {
+      const fileInput = document.getElementById('service-image-file');
+      const file = fileInput.files[0];
+      if (!file) return;
+      
+      const uploadText = document.getElementById('upload-text');
+      const uploadIcon = document.getElementById('upload-icon');
+      
+      uploadText.textContent = 'Streaming Asset...';
+      uploadIcon.textContent = 'progress_activity';
+      uploadIcon.classList.add('animate-spin');
+      
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      try {
+        const res = await fetch(`${API_BASE}/upload`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` },
+          body: formData
+        });
+        
+        const data = await res.json();
+        
+        if (res.ok && data.success) {
+          document.getElementById('service-image-url').value = data.url;
+          document.getElementById('service-image-preview').src = data.url;
+          uploadText.textContent = 'Media Stream Synced!';
+          showToast('Media stream successfully stored.', true);
+        } else {
+          showToast(data.error || 'Media streaming failed.', false);
+          uploadText.textContent = 'Select Image Asset';
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error during upload stream.', false);
+        uploadText.textContent = 'Select Image Asset';
+      } finally {
+        uploadIcon.classList.remove('animate-spin');
+        uploadIcon.textContent = 'cloud_done';
+      }
+    }
+
+    // Handle Service Form Submission (Create or Update)
+    const serviceForm = document.getElementById('service-form');
+    serviceForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('service-id').value;
+      const title = document.getElementById('service-title-input').value;
+      const category = document.getElementById('service-category-input').value;
+      const description = document.getElementById('service-desc-input').value;
+      const image = document.getElementById('service-image-url').value;
+      
+      if (!image) {
+        showToast('Please select and upload a media showcase image.', false);
+        return;
+      }
+      
+      const endpoint = id ? `${API_BASE}/services/${id}` : `${API_BASE}/services`;
+      const method = id ? 'PUT' : 'POST';
+      
+      try {
+        const res = await fetch(endpoint, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify({ title, category, description, image })
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(id ? 'Curation successfully updated.' : 'Curation successfully created.', true);
+          toggleServiceForm(false);
+          loadServices();
+        } else {
+          showToast(data.error || 'Failed to save curation.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error while saving curation.', false);
+      }
+    });
+
+    // Trigger Edit Curation Setup
+    function editService(id, title, category, description, image) {
+      toggleServiceForm(true, { id, title, category, description, image });
+    }
+
+    // Delete Service Trigger
+    async function deleteService(id) {
+      const confirmDelete = confirm('Are you sure you want to permanently delete this luxury curation? This action is irreversible.');
+      if (!confirmDelete) return;
+      
+      try {
+        const res = await fetch(`${API_BASE}/services/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Curation deleted successfully.', true);
+          loadServices();
+        } else {
+          showToast(data.error || 'Failed to delete curation.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error while deleting curation.', false);
+      }
+    }
+
+    // Delete Inquiry Trigger
+    async function deleteInquiry(id) {
+      const confirmDelete = confirm('Are you sure you want to permanently delete this inquiry? This action is irreversible.');
+      if (!confirmDelete) return;
+      
+      try {
+        const res = await fetch(`${API_BASE}/admin/inquiry/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Inquiry deleted successfully.', true);
+          loadInquiries();
+        } else {
+          showToast(data.error || 'Failed to delete inquiry.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error while deleting inquiry.', false);
+      }
+    }
+
+    // Helper functions
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>

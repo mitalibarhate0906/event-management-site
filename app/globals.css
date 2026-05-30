@@ -1,0 +1,459 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-bodoni-moda: 'Bodoni Moda', Georgia, serif;
+    --font-manrope: 'Manrope', sans-serif;
+    --color-bg-base: #0c0b09;
+    --color-bg-weddings: linear-gradient(175deg, #12110e 0%, #1a1710 50%, #12110e 100%);
+    --color-bg-parties: linear-gradient(175deg, #141210 0%, #1c1914 50%, #141210 100%);
+    --color-bg-sports: linear-gradient(175deg, #080807 0%, #141210 30%, #161410 60%, #080807 100%);
+    --color-bg-contact: #080706;
+    --color-bg-contact-gradient: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(245, 215, 110, 0.08) 0%, transparent 60%);
+    --color-contact-before-bg: linear-gradient(135deg, rgba(8, 7, 6, 0) 0%, rgba(212, 175, 55, 0.08) 25%, rgba(245, 215, 110, 0.18) 45%, rgba(212, 175, 55, 0.08) 65%, rgba(8, 7, 6, 0) 100%);
+    
+    --color-text-primary: #d4af37;
+    --color-text-on-bg: #ede9e0;
+    --color-text-on-surface: #d5d0c6;
+    --color-text-on-surface-variant: #a09882;
+    --color-text-headings: linear-gradient(135deg, #f5d76e 0%, #d4af37 40%, #f5d76e 100%);
+    --color-sports-headings: linear-gradient(135deg, #faf8f2 15%, #f5d76e 50%, #d4af37 85%);
+    
+    --color-nav-bg: rgba(12, 11, 9, 0.92);
+    --color-nav-border: rgba(212, 175, 55, 0.1);
+    --color-nav-text: rgba(237, 233, 224, 0.7);
+    
+    --color-card-bg: rgba(22, 20, 18, 0.8);
+    --color-card-border: rgba(212, 175, 55, 0.15);
+    --color-card-shadow: rgba(0, 0, 0, 0.4);
+    --color-quote-card-bg: linear-gradient(135deg, rgba(212,175,55,0.06) 0%, rgba(212,175,55,0.18) 100%);
+    --color-quote-card-border: rgba(212, 175, 55, 0.3);
+    
+    --color-glass-card-bg: rgba(18, 16, 14, 0.65);
+    --color-glass-card-border: rgba(212, 175, 55, 0.15);
+    
+    --color-footer-bg: linear-gradient(180deg, #1a1810, #0d0c08);
+    --color-footer-border: rgba(255, 255, 255, 0.1);
+    --color-footer-text-muted: rgba(255, 255, 255, 0.3);
+    --color-footer-text-normal: rgba(255, 255, 255, 0.5);
+    
+    --color-diamond-glow: rgba(212, 175, 55, 0.8);
+    --color-ambient-glow-1: rgba(212, 175, 55, 0.03);
+    --color-ambient-glow-2: rgba(212, 175, 55, 0.02);
+  }
+
+  body.light-theme {
+    --color-bg-base: #faf7f0;
+    --color-bg-weddings: linear-gradient(175deg, #faf7f0 0%, #f3ede0 50%, #faf7f0 100%);
+    --color-bg-parties: linear-gradient(175deg, #fbf9f4 0%, #efeae0 50%, #fbf9f4 100%);
+    --color-bg-sports: linear-gradient(175deg, #faf7f0 0%, #f2ebd9 30%, #ebdcb9 60%, #faf7f0 100%);
+    --color-bg-contact: #faf7f0;
+    --color-bg-contact-gradient: radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.12) 0%, transparent 60%), radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.1) 0%, transparent 60%);
+    --color-contact-before-bg: linear-gradient(135deg, rgba(250, 247, 240, 0) 0%, rgba(212, 175, 55, 0.15) 25%, rgba(212, 175, 55, 0.28) 45%, rgba(212, 175, 55, 0.15) 65%, rgba(250, 247, 240, 0) 100%);
+    
+    --color-text-primary: #8b6508;
+    --color-text-on-bg: #2a251b;
+    --color-text-on-surface: #3a3325;
+    --color-text-on-surface-variant: #6b604a;
+    --color-text-headings: linear-gradient(135deg, #b8860b 0%, #8b6508 50%, #b8860b 100%);
+    --color-sports-headings: linear-gradient(135deg, #2a251b 15%, #b8860b 50%, #8b6508 85%);
+    
+    --color-nav-bg: rgba(250, 247, 240, 0.94);
+    --color-nav-border: rgba(212, 175, 55, 0.2);
+    --color-nav-text: rgba(42, 37, 27, 0.85);
+    
+    --color-card-bg: rgba(255, 255, 255, 0.85);
+    --color-card-border: rgba(212, 175, 55, 0.25);
+    --color-card-shadow: rgba(42, 37, 27, 0.08);
+    --color-quote-card-bg: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.2) 100%);
+    --color-quote-card-border: rgba(212, 175, 55, 0.35);
+    
+    --color-glass-card-bg: rgba(255, 255, 255, 0.72);
+    --color-glass-card-border: rgba(212, 175, 55, 0.25);
+    
+    --color-footer-bg: linear-gradient(180deg, #f3ede0, #faf7f0);
+    --color-footer-border: rgba(212, 175, 55, 0.2);
+    --color-footer-text-muted: rgba(42, 37, 27, 0.4);
+    --color-footer-text-normal: rgba(42, 37, 27, 0.6);
+    
+    --color-diamond-glow: rgba(184, 134, 11, 0.9);
+    --color-ambient-glow-1: rgba(212, 175, 55, 0.06);
+    --color-ambient-glow-2: rgba(212, 175, 55, 0.04);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    overflow-x: clip;
+    transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    background-color: var(--color-bg-base) !important;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .gold-glow:hover {
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+
+  .hover-card-depth {
+    transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-card-depth:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+
+  .parallax-bg {
+    transform: translateY(var(--parallax-offset, 0px));
+    transition: transform 0.1s linear;
+  }
+
+  .gradient-btn-gold {
+    background: linear-gradient(135deg, #c5a028 0%, #f5d76e 25%, #d4af37 50%, #b8860b 75%, #d4af37 100%) !important;
+    background-size: 300% 300% !important;
+    animation: btnShimmer 4s ease-in-out infinite;
+    color: #1a1400 !important;
+    font-weight: 700 !important;
+    border: 1px solid rgba(245, 215, 110, 0.4);
+  }
+
+  .gradient-btn-gold:hover {
+    box-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 0 0 80px rgba(212, 175, 55, 0.2) !important;
+    transform: translateY(-2px);
+  }
+
+  .luxury-diamond {
+    width: 8px !important;
+    height: 8px !important;
+    background: var(--color-text-headings) !important;
+    transform: rotate(45deg) !important;
+    box-shadow: 0 0 12px var(--color-diamond-glow) !important;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .story-content {
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Custom Animation Keyframes */
+@keyframes pulse-shimmer {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+@keyframes scrollLineMove {
+  0% { top: -30%; }
+  100% { top: 100%; }
+}
+
+@keyframes btnShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes contactShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes contactSparkle {
+  0% {
+    opacity: 0.3;
+    background-position: 0 0, 40px 60px, 110px 180px, 220px 80px;
+  }
+  50% {
+    opacity: 0.6;
+    background-position: 15px -15px, 25px 80px, 120px 160px, 200px 95px;
+  }
+  100% {
+    opacity: 0.3;
+    background-position: 0 0, 40px 60px, 110px 180px, 220px 80px;
+  }
+}
+
+.animate-pulse-shimmer {
+  animation: pulse-shimmer 2s infinite;
+}
+
+.animate-scroll-line {
+  animation: scrollLineMove 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+
+/* Material Icons configuration */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Complex Background Textures */
+#weddings, #parties, #sports, #contact, #main-nav, footer, h2, h3, p, span, a, input, textarea, .luxury-diamond {
+  transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+              background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+              border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+              color 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+              box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#weddings {
+  background: var(--color-bg-weddings) !important;
+}
+#parties {
+  background: var(--color-bg-parties) !important;
+}
+#sports {
+  background: var(--color-bg-sports) !important;
+}
+#contact {
+  background-color: var(--color-bg-contact) !important;
+  background-image: var(--color-bg-contact-gradient) !important;
+}
+
+#contact::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  background: var(--color-contact-before-bg) !important;
+  background-size: 200% 200% !important;
+  animation: contactShimmer 10s ease infinite !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
+#contact::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  opacity: 0.45 !important;
+  background-image: 
+      radial-gradient(circle, rgba(245, 215, 110, 0.6) 0.5px, transparent 1.5px),
+      radial-gradient(circle, rgba(212, 175, 55, 0.5) 0.8px, transparent 2px),
+      radial-gradient(circle, rgba(245, 215, 110, 0.7) 0.6px, transparent 1.8px),
+      radial-gradient(circle, rgba(212, 175, 55, 0.4) 1px, transparent 2.5px) !important;
+  background-size: 160px 160px, 220px 220px, 280px 280px, 340px 340px !important;
+  background-position: 0 0, 40px 60px, 110px 180px, 220px 80px !important;
+  animation: contactSparkle 25s linear infinite !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+#weddings::before,
+#parties::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+      radial-gradient(ellipse 800px 600px at 20% 30%, var(--color-ambient-glow-1), transparent),
+      radial-gradient(ellipse 600px 400px at 80% 70%, var(--color-ambient-glow-2), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#weddings > *,
+#parties > * {
+  position: relative;
+  z-index: 1;
+}
+
+#weddings::after,
+#parties::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 160px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4af37 30%, #f5d76e 50%, #d4af37 70%, transparent);
+  z-index: 25;
+}
+
+#contact footer {
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Dynamic Gradients Text Overrides */
+#weddings .text-on-background,
+#parties .text-on-background,
+#contact .text-on-background {
+  color: var(--color-text-on-bg) !important;
+}
+#weddings .text-on-surface,
+#parties .text-on-surface,
+#contact .text-on-surface {
+  color: var(--color-text-on-surface) !important;
+}
+#weddings .text-on-surface-variant,
+#parties .text-on-surface-variant,
+#contact .text-on-surface-variant {
+  color: var(--color-text-on-surface-variant) !important;
+}
+#weddings .text-primary,
+#parties .text-primary,
+#contact .text-primary {
+  color: var(--color-text-primary) !important;
+}
+#weddings h3,
+#parties h3,
+#contact h3 {
+  color: var(--color-text-on-bg) !important;
+}
+#weddings p,
+#parties p,
+#contact p {
+  color: var(--color-text-on-surface-variant) !important;
+}
+#weddings h2 + p,
+#contact .glass-card p {
+  color: var(--color-text-on-surface-variant) !important;
+}
+
+/* Headings Gold Gradients */
+#weddings h2,
+#parties h2,
+#contact h2 {
+  background: var(--color-text-headings) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+#sports h2 {
+  background: var(--color-sports-headings) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Navigation System overrides */
+#main-nav {
+  border-bottom-color: var(--color-nav-border) !important;
+}
+#main-nav .text-on-surface\/85 {
+  color: var(--color-nav-text) !important;
+}
+.bg-surface\/90 {
+  background-color: var(--color-nav-bg) !important;
+}
+#main-nav.backdrop-blur-xl {
+  border-bottom-color: var(--color-nav-border) !important;
+}
+
+/* Card overrides */
+#parties .bg-surface-container-lowest {
+  background-color: var(--color-card-bg) !important;
+}
+#weddings .border-outline-variant,
+#parties .border-outline-variant,
+#contact .border-outline-variant {
+  border-color: var(--color-card-border) !important;
+}
+#parties .group.relative {
+  border-color: var(--color-card-border) !important;
+  box-shadow: 0 4px 20px var(--color-card-shadow);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--color-card-bg) !important;
+}
+#parties .group.relative:hover {
+  border-color: rgba(212, 175, 55, 0.4) !important;
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.1), 0 20px 60px var(--color-card-shadow) !important;
+  transform: translateY(-10px) scale(1.02);
+}
+#parties .group:hover .rounded-full {
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+}
+#weddings .hover-card-depth {
+  box-shadow: 0 4px 20px var(--color-card-shadow);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--color-card-bg) !important;
+  border-color: var(--color-card-border) !important;
+}
+#weddings .hover-card-depth:hover {
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.12), 0 20px 60px var(--color-card-shadow) !important;
+  transform: translateY(-10px) scale(1.02);
+  border-color: rgba(212, 175, 55, 0.3) !important;
+}
+#weddings img:hover {
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.35), 0 20px 50px var(--color-card-shadow) !important;
+}
+
+#weddings .border.border-outline-variant:has(.italic) {
+  background: var(--color-quote-card-bg) !important;
+  border-color: var(--color-quote-card-border) !important;
+}
+#weddings .border.border-outline-variant:has(.italic) p {
+  color: var(--color-text-primary) !important;
+}
+#sports .hover-card-depth:hover {
+  box-shadow: 0 20px 50px rgba(212, 175, 55, 0.2), 0 0 0 1px rgba(212, 175, 55, 0.2);
+}
+
+/* Glassmorphism Inputs */
+#contact .glass-card {
+  background: var(--color-glass-card-bg) !important;
+  backdrop-filter: blur(40px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(40px) saturate(1.4) !important;
+  border: 1px solid var(--color-glass-card-border) !important;
+  box-shadow:
+      0 30px 80px var(--color-card-shadow),
+      0 0 0 1px rgba(212, 175, 55, 0.08) inset !important;
+}
+#contact input,
+#contact textarea {
+  color: var(--color-text-on-bg) !important;
+  border-bottom-color: var(--color-card-border) !important;
+}
+#contact input::placeholder,
+#contact textarea::placeholder {
+  color: var(--color-text-on-surface-variant) !important;
+  opacity: 0.6;
+}
+#contact input:focus,
+#contact textarea:focus {
+  border-bottom-color: var(--color-[#d4af37]) !important;
+}
+#contact .border-primary {
+  border-color: var(--color-text-primary) !important;
+}
+#contact .text-body-lg.text-on-background {
+  color: var(--color-text-on-bg) !important;
+}
+
+/* Footer overrides */
+footer {
+  background: var(--color-footer-bg) !important;
+  border-top-color: var(--color-footer-border) !important;
+}
+footer a.text-white\/50 {
+  color: var(--color-footer-text-normal) !important;
+}
+footer a.text-white\/50:hover {
+  color: var(--color-text-primary) !important;
+}
+footer .text-white\/30 {
+  color: var(--color-footer-text-muted) !important;
+}
