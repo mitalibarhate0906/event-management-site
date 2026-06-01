@@ -79,6 +79,14 @@ export default function Navigation({
         </button>
 
         <a 
+          href="/admin/login" 
+          className="hidden sm:inline-block font-label-sm text-[10px] tracking-widest text-on-surface/60 hover:text-primary transition-all uppercase mr-2"
+          title="Administrative Control Center Access"
+        >
+          Admin Login
+        </a>
+
+        <a 
           href="#contact" 
           className="gradient-btn-gold px-6 md:px-8 py-2.5 font-label-sm text-label-sm uppercase tracking-widest transition-all rounded-sm"
         >

@@ -27,6 +27,19 @@ const InquirySchema = new mongoose.Schema({
     enum: ['Wedding', 'Party', 'Sport', 'Other'],
     default: 'Other'
   },
+  budget: {
+    type: Number,
+    default: null
+  },
+  eventDate: {
+    type: Date,
+    default: null
+  },
+  status: {
+    type: String,
+    enum: ['New', 'Contacted', 'In Progress', 'Confirmed', 'Completed', 'Rejected'],
+    default: 'New'
+  },
   message: { 
     type: String, 
     required: [true, 'Please outline your details or question'],

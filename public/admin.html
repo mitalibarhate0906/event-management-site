@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>AURELIAN | Administrative Portal</title>
+  <title>AURELIAN | Control Center</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -40,7 +40,10 @@
         background: rgba(25, 23, 20, 0.7);
         backdrop-filter: blur(40px);
         -webkit-backdrop-filter: blur(40px);
-        border: 1px solid rgba(212, 175, 55, 0.15);
+        border: 1px solid rgba(212, 175, 55, 0.12);
+    }
+    .gold-border {
+        border-color: rgba(212, 175, 55, 0.2);
     }
     .gold-glow:hover {
         box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
@@ -55,9 +58,9 @@
         box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
         transform: translateY(-1px);
     }
-    /* Scrollbars styling */
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #0c0b09;
@@ -68,18 +71,17 @@
     }
   </style>
 </head>
-<body class="font-body-md min-h-screen relative">
+<body class="font-body-md min-h-screen relative bg-[#0c0b09]">
 
   <!-- Ambient Luxury Glows -->
   <div class="absolute -z-10 top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-    <div class="absolute top-[10%] left-[20%] w-[300px] h-[300px] rounded-full bg-[#d4af37]/5 blur-[120px]"></div>
-    <div class="absolute bottom-[20%] right-[15%] w-[400px] h-[400px] rounded-full bg-[#f5d76e]/3 blur-[150px]"></div>
+    <div class="absolute top-[10%] left-[20%] w-[300px] h-[300px] rounded-full bg-[#d4af37]/3 blur-[120px]"></div>
+    <div class="absolute bottom-[20%] right-[15%] w-[400px] h-[400px] rounded-full bg-[#f5d76e]/2 blur-[150px]"></div>
   </div>
 
   <!-- ══════════════════ AUTHENTICATION MODULE ══════════════════ -->
   <div id="auth-panel" class="min-h-screen flex items-center justify-center px-4 relative z-20">
     <div class="glass-card max-w-md w-full p-10 rounded-2xl shadow-2xl border border-[#d4af37]/20 relative overflow-hidden">
-      <!-- Top Crest logo -->
       <div class="text-center mb-10">
         <div class="w-14 h-14 rounded-full border border-[#d4af37]/35 flex items-center justify-center mb-6 mx-auto bg-gradient-to-b from-[#1c1a16] to-[#0c0b09] shadow-[0_0_20px_rgba(212,175,55,0.1)]">
           <span class="font-headline-lg text-[22px] text-[#d4af37] select-none tracking-normal" style="font-family: 'Bodoni Moda', serif;">A</span>
@@ -88,7 +90,6 @@
         <p class="font-label-sm text-[10px] tracking-[0.4em] uppercase text-[#ede9e0]/40">Administrative Portal</p>
       </div>
 
-      <!-- Auth Error Callout -->
       <div id="auth-error-box" class="mb-6 p-4 rounded-lg bg-red-950/40 border border-red-500/20 text-red-300 text-sm hidden">
         Invalid credentials or unauthorized access.
       </div>
@@ -110,167 +111,581 @@
   </div>
 
   <!-- ══════════════════ DASHBOARD WORKSPACE ══════════════════ -->
-  <div id="dashboard-panel" class="hidden min-h-screen flex flex-col relative z-10">
-    <!-- Navbar Header -->
-    <nav class="w-full border-b border-[#d4af37]/10 bg-black/40 px-6 md:px-12 py-5 flex justify-between items-center backdrop-blur-md sticky top-0 z-30">
-      <div class="flex items-center gap-4">
-        <div class="font-headline-md text-[24px] text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e] tracking-wider" style="font-family: 'Bodoni Moda', serif;">AURELIAN</div>
-        <span class="text-[9px] border border-[#d4af37]/40 px-2 py-0.5 rounded text-[#d4af37] font-label-sm tracking-widest uppercase">Admin</span>
+  <div id="dashboard-panel" class="hidden min-h-screen flex relative z-10">
+    
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <aside class="w-64 border-r border-[#d4af37]/10 bg-[#070605] flex flex-col shrink-0">
+      <div class="p-6 border-b border-[#d4af37]/10 flex flex-col items-center">
+        <h2 class="font-headline-md text-2xl text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e] tracking-wider" style="font-family: 'Bodoni Moda', serif;">AURELIAN</h2>
+        <span class="text-[9px] mt-1 border border-[#d4af37]/40 px-2 py-0.5 rounded text-[#d4af37] font-label-sm tracking-widest uppercase">Concierge Admin</span>
       </div>
       
-      <div class="flex items-center gap-6">
-        <span id="user-greeting" class="hidden md:inline font-label-sm text-xs text-[#ede9e0]/70">Welcome, Administrator</span>
-        <button onclick="handleLogout()" class="flex items-center gap-2 border border-red-500/30 px-4 py-2 rounded-sm text-xs font-label-sm uppercase text-red-400 hover:bg-red-500/10 transition-all tracking-wider">
-          <span class="material-symbols-outlined text-[16px]">logout</span>
-          Logout
+      <nav class="flex-1 p-4 space-y-2">
+        <button onclick="switchTab('dashboard')" id="tab-dashboard-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#d4af37] bg-[#d4af37]/5 border border-[#d4af37]/20 transition-all">
+          <span class="material-symbols-outlined text-[18px]">dashboard</span>
+          <span>Dashboard</span>
         </button>
-      </div>
-    </nav>
-
-    <!-- Main Panel Grid -->
-    <div class="max-w-7xl w-full mx-auto px-6 py-10 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <button onclick="switchTab('events')" id="tab-events-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">celebration</span>
+          <span>Events</span>
+        </button>
+        <button onclick="switchTab('inquiries')" id="tab-inquiries-btn" class="w-full flex items-center justify-between px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined text-[18px]">mail</span>
+            <span>Inquiries</span>
+          </div>
+          <span id="inquiry-count-badge" class="bg-[#d4af37] text-black font-bold px-2 py-0.5 rounded-full text-[9px]">0</span>
+        </button>
+        <button onclick="switchTab('tasks')" id="tab-tasks-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">assignment</span>
+          <span>Tasks</span>
+        </button>
+        <button onclick="switchTab('employees')" id="tab-employees-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">badge</span>
+          <span>Employees</span>
+        </button>
+        <button onclick="switchTab('analytics')" id="tab-analytics-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">analytics</span>
+          <span>Analytics</span>
+        </button>
+        <button onclick="switchTab('settings')" id="tab-settings-btn" class="w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">settings</span>
+          <span>Settings</span>
+        </button>
+      </nav>
       
-      <!-- Side Tab Selectors -->
-      <div class="lg:col-span-3 flex flex-col gap-3">
-        <button onclick="switchTab('inquiries')" id="tab-inquiries-btn" class="w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all">
-          <div class="flex items-center gap-4">
-            <span class="material-symbols-outlined">mail</span>
-            <span class="font-label-sm text-sm font-bold uppercase tracking-wider">Inquiry Inbox</span>
-          </div>
-          <span id="inquiry-count-badge" class="bg-[#d4af37] text-black font-bold px-2.5 py-0.5 rounded-full text-[10px]">0</span>
-        </button>
-
-        <button onclick="switchTab('services')" id="tab-services-btn" class="w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all">
-          <div class="flex items-center gap-4">
-            <span class="material-symbols-outlined">design_services</span>
-            <span class="font-label-sm text-sm font-bold uppercase tracking-wider">Service Catalog</span>
-          </div>
+      <div class="p-4 border-t border-[#d4af37]/10">
+        <button onclick="handleLogout()" class="w-full flex items-center gap-4 px-4 py-3 rounded-lg text-xs font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-all">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span>Sign Out</span>
         </button>
       </div>
+    </aside>
 
-      <!-- Tab Working Space -->
-      <div class="lg:col-span-9">
+    <!-- MAIN RIGHT CONTENT SECTION -->
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+      
+      <!-- TOP NAVIGATION BAR -->
+      <header class="h-20 border-b border-[#d4af37]/10 bg-[#070605]/70 flex items-center justify-between px-10 sticky top-0 z-30 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[#d4af37]">shield_person</span>
+          <span class="text-xs uppercase tracking-[0.2em] text-[#ede9e0]/60">Aurelian Controls Center Workspace</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="user-greeting" class="font-label-sm text-xs text-[#ede9e0]/80">Welcome, Concierge Administrator</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- PANELS WORKSPACE CONTAINER -->
+      <main class="flex-1 p-10 space-y-10">
         
-        <!-- ════ INQUIRY INBOX PANEL ════ -->
-        <div id="panel-inquiries" class="space-y-6">
-          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-4">
+        <!-- ════════ PANEL 1: DASHBOARD OVERVIEW ════════ -->
+        <div id="panel-dashboard" class="space-y-10">
+          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#d4af37]/10 pb-6">
             <div>
-              <h2 class="font-headline-md text-3xl tracking-wide text-[#ede9e0]" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Customer Curation Requests</h2>
-              <p class="text-xs text-[#ede9e0]/50 mt-1">Review luxury event planning requests submitted through the portal.</p>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Administrative Overview</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Real-time indicators across inquiries, tasks, and luxury event planning portfolios.</p>
             </div>
-            <button onclick="loadInquiries()" class="w-10 h-10 rounded-full border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors" title="Reload Inquiries">
-              <span class="material-symbols-outlined text-[20px] text-[#d4af37]">refresh</span>
+            <button onclick="loadDashboardData()" class="w-10 h-10 rounded-full border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors" title="Reload Stats">
+              <span class="material-symbols-outlined text-[20px] text-[#d4af37]">sync</span>
             </button>
           </div>
 
-          <!-- Inquiry Dynamic Cards Container -->
-          <div id="inquiries-container" class="space-y-4">
+          <!-- Quick Statistics Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass-card p-6 rounded-xl relative overflow-hidden flex flex-col justify-between h-32">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-1">Total inquiries inbox</span>
+                <h3 id="stat-total-inquiries" class="text-3xl font-headline-md text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e]">0</h3>
+              </div>
+              <div class="absolute bottom-4 right-4 opacity-15"><span class="material-symbols-outlined text-[48px] text-[#d4af37]">mail</span></div>
+            </div>
+            <div class="glass-card p-6 rounded-xl relative overflow-hidden flex flex-col justify-between h-32">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-1">Active Events</span>
+                <h3 id="stat-active-events" class="text-3xl font-headline-md text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e]">0</h3>
+              </div>
+              <div class="absolute bottom-4 right-4 opacity-15"><span class="material-symbols-outlined text-[48px] text-[#d4af37]">celebration</span></div>
+            </div>
+            <div class="glass-card p-6 rounded-xl relative overflow-hidden flex flex-col justify-between h-32">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-1">Pending operations tasks</span>
+                <h3 id="stat-pending-tasks" class="text-3xl font-headline-md text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e]">0</h3>
+              </div>
+              <div class="absolute bottom-4 right-4 opacity-15"><span class="material-symbols-outlined text-[48px] text-[#d4af37]">assignment</span></div>
+            </div>
+            <div class="glass-card p-6 rounded-xl relative overflow-hidden flex flex-col justify-between h-32">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-1">Completed events catalog</span>
+                <h3 id="stat-completed-events" class="text-3xl font-headline-md text-transparent bg-clip-text bg-gradient-to-r from-[#f5d76e] via-[#d4af37] to-[#f5d76e]">0</h3>
+              </div>
+              <div class="absolute bottom-4 right-4 opacity-15"><span class="material-symbols-outlined text-[48px] text-[#d4af37]">task_alt</span></div>
+            </div>
+          </div>
+
+          <!-- Bottom Grid splits Recent Inquiries & Activity Feed -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Left Area: Recent Inquiries Table -->
+            <div class="lg:col-span-8 space-y-4">
+              <h3 class="font-headline-md text-xl tracking-wider text-[#d4af37]">Recent Inbox Inquiries</h3>
+              <div class="glass-card rounded-xl overflow-hidden border border-[#d4af37]/15">
+                <div class="overflow-x-auto w-full">
+                  <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                      <tr class="bg-black/60 border-b border-[#d4af37]/10 text-[#ede9e0]/40 uppercase tracking-widest font-label-sm">
+                        <th class="p-4">Client Name</th>
+                        <th class="p-4">Submission Date</th>
+                        <th class="p-4">Event Type</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="dashboard-inquiries-tbody">
+                      <tr>
+                        <td colspan="5" class="p-8 text-center text-[#ede9e0]/40 italic">Syncing inquiries from server...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Area: Combined Activity Feed -->
+            <div class="lg:col-span-4 space-y-4">
+              <h3 class="font-headline-md text-xl tracking-wider text-[#d4af37]">Operations Log Feed</h3>
+              <div class="glass-card p-6 rounded-xl space-y-6" id="dashboard-activities-list">
+                <p class="text-xs text-[#ede9e0]/40 italic text-center py-6">Syncing log feeds...</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ════════ PANEL 2: EVENTS PORTFOLIO CRUD ════════ -->
+        <div id="panel-events" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Event Showcase Catalog</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Configure active luxury showcases and track ongoing customer planners.</p>
+            </div>
+            <button onclick="openEventFormModal()" class="gradient-btn-gold px-5 py-2.5 rounded-sm text-xs font-label-sm uppercase tracking-wider flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">add_circle</span>
+              Schedule Event
+            </button>
+          </div>
+
+          <div class="glass-card rounded-xl overflow-hidden border border-[#d4af37]/15">
+            <div class="overflow-x-auto w-full">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-black/60 border-b border-[#d4af37]/10 text-[#ede9e0]/40 uppercase tracking-widest font-label-sm">
+                    <th class="p-4">Event Details</th>
+                    <th class="p-4">Client</th>
+                    <th class="p-4">Schedule Date</th>
+                    <th class="p-4">Venue &amp; Budget</th>
+                    <th class="p-4">Assigned Operations Team</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="events-list-tbody">
+                  <tr>
+                    <td colspan="7" class="p-8 text-center text-[#ede9e0]/40 italic">Syncing event catalog...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════ PANEL 3: CUSTOMER INQUIRIES WORKSPACE ════════ -->
+        <div id="panel-inquiries" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Inquiry Inbox Workspace</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Detailed planning specifications transmitted from website prospects.</p>
+            </div>
+            <button onclick="loadInquiriesPanel()" class="w-10 h-10 rounded-full border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors" title="Reload Inbox">
+              <span class="material-symbols-outlined text-[20px] text-[#d4af37]">sync</span>
+            </button>
+          </div>
+
+          <!-- Inquiries Table Grid -->
+          <div class="glass-card rounded-xl overflow-hidden border border-[#d4af37]/15">
+            <div class="overflow-x-auto w-full">
+              <table class="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr class="bg-black/60 border-b border-[#d4af37]/10 text-[#ede9e0]/40 uppercase tracking-widest font-label-sm">
+                    <th class="p-4">Prospect Client</th>
+                    <th class="p-4">Category</th>
+                    <th class="p-4">Target Date</th>
+                    <th class="p-4">Assigned Budget</th>
+                    <th class="p-4">Submission Message Preview</th>
+                    <th class="p-4">Status</th>
+                    <th class="p-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inquiries-panel-tbody">
+                  <tr>
+                    <td colspan="7" class="p-8 text-center text-[#ede9e0]/40 italic">Syncing inquiry files...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════════ PANEL 4: TASKS DELEGATION BOARD ════════ -->
+        <div id="panel-tasks" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Operations Tasks Delegation</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Coordinate operations assignments, priority checkups, and task completion trackers.</p>
+            </div>
+            <button onclick="openTaskFormModal()" class="gradient-btn-gold px-5 py-2.5 rounded-sm text-xs font-label-sm uppercase tracking-wider flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">add_task</span>
+              Delegate Task
+            </button>
+          </div>
+
+          <!-- Tasks Kanban Status Boards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="tasks-status-boards">
             <!-- Loading Indicator -->
-            <div class="glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
-              <div class="animate-pulse flex flex-col items-center">
-                <span class="material-symbols-outlined text-[48px] text-[#d4af37]/40 mb-3 animate-spin">refresh</span>
-                <p class="font-label-sm text-[11px] tracking-widest uppercase">Fetching Curation Inbox...</p>
+            <div class="col-span-3 text-center py-10 text-[#ede9e0]/40 italic">Syncing delegation boards...</div>
+          </div>
+        </div>
+
+        <!-- ════════ PANEL 5: EMPLOYEES DIRECTORY CRUD ════════ -->
+        <div id="panel-employees" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Operations Directory</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Manage concierge planners, production coordinators, and active operations employees.</p>
+            </div>
+            <button onclick="openEmployeeFormModal()" class="gradient-btn-gold px-5 py-2.5 rounded-sm text-xs font-label-sm uppercase tracking-wider flex items-center gap-2">
+              <span class="material-symbols-outlined text-[16px]">person_add</span>
+              Add Employee
+            </button>
+          </div>
+
+          <!-- Employees Dynamic Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="employees-grid">
+            <div class="col-span-3 text-center py-10 text-[#ede9e0]/40 italic">Syncing operations directory...</div>
+          </div>
+        </div>
+
+        <!-- ════════ PANEL 6: ANALYTICS VISUALIZATIONS ════════ -->
+        <div id="panel-analytics" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
+            <div>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Analytics &amp; Statistics</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Exquisite data indicators mapping Monthly Submissions, Event Revenue and Completion Rates.</p>
+            </div>
+            <button onclick="loadAnalyticsPanel()" class="w-10 h-10 rounded-full border border-[#d4af37]/20 flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors" title="Reload Charts">
+              <span class="material-symbols-outlined text-[20px] text-[#d4af37]">sync</span>
+            </button>
+          </div>
+
+          <!-- Aggregate metrics list -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]"><span class="material-symbols-outlined text-[24px]">payments</span></div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Aggregated Event Budgets</span>
+                <h4 id="analytics-revenue" class="text-xl font-bold font-headline-md text-surface-container-lowest">$0</h4>
+              </div>
+            </div>
+            <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]"><span class="material-symbols-outlined text-[24px]">task_alt</span></div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Event Completion Ratio</span>
+                <h4 id="analytics-completion-rate" class="text-xl font-bold font-headline-md text-surface-container-lowest">0%</h4>
+              </div>
+            </div>
+            <div class="glass-card p-6 rounded-xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 flex items-center justify-center text-[#d4af37]"><span class="material-symbols-outlined text-[24px]">confirmation_number</span></div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Aggregate Event Count</span>
+                <h4 id="analytics-total-events" class="text-xl font-bold font-headline-md text-surface-container-lowest">0 Events</h4>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Visual Boards Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Monthly Trends Bar Chart -->
+            <div class="glass-card p-6 rounded-xl space-y-4">
+              <h3 class="font-headline-md text-lg tracking-wider text-[#d4af37]">Client Inquiries Monthly Timeline</h3>
+              <div id="chart-monthly-container" class="h-64 flex items-end gap-3 pb-2 pt-6">
+                <!-- SVG Chart compiled dynamically -->
+              </div>
+            </div>
+
+            <!-- Categories Share Donut Chart -->
+            <div class="glass-card p-6 rounded-xl space-y-4">
+              <h3 class="font-headline-md text-lg tracking-wider text-[#d4af37]">Showcase Portfolio Breakdown</h3>
+              <div class="h-64 flex items-center justify-center pt-2" id="chart-categories-container">
+                <!-- SVG Donut compiled dynamically -->
               </div>
             </div>
           </div>
         </div>
 
-        <!-- ════ SERVICE CATALOG PANEL ════ -->
-        <div id="panel-services" class="space-y-8 hidden">
-          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-4">
+        <!-- ════════ PANEL 7: PROFILE SETTINGS ════════ -->
+        <div id="panel-settings" class="space-y-8 hidden">
+          <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-6">
             <div>
-              <h2 class="font-headline-md text-3xl tracking-wide text-[#ede9e0]" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Service Catalog</h2>
-              <p class="text-xs text-[#ede9e0]/50 mt-1">Configure active event showcases displayed on the homepage.</p>
+              <h2 class="font-headline-md text-3xl tracking-wide" style="font-family: 'Bodoni Moda', serif; font-style: italic;">Administrative Profile Settings</h2>
+              <p class="text-xs text-[#ede9e0]/50 mt-1">Configure profile email address and change authentication keys.</p>
             </div>
-            <button onclick="toggleServiceForm(true)" class="gradient-btn-gold px-5 py-2.5 rounded-sm text-xs font-label-sm uppercase tracking-wider flex items-center gap-2">
-              <span class="material-symbols-outlined text-[16px]">add_circle</span>
-              Add Service
-            </button>
           </div>
 
-          <!-- SERVICE CREATOR INLINE FORM -->
-          <div id="service-form-panel" class="glass-card p-8 rounded-xl border border-[#d4af37]/30 hidden">
-            <h3 id="form-title" class="font-headline-md text-xl text-[#d4af37] mb-6">Create Luxury Event</h3>
-            
-            <form id="service-form" class="space-y-6">
-              <input type="hidden" id="service-id" />
+          <div class="max-w-2xl glass-card p-8 rounded-xl border border-[#d4af37]/25">
+            <form id="settings-profile-form" class="space-y-6">
               <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-1">
-                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Service Title</label>
-                  <input id="service-title-input" type="text" placeholder="E.g., Ethereal Seaside Matrimony" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Administrator Full Name</label>
+                  <input id="settings-name" type="text" placeholder="E.g. Concierge Admin" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
                 </div>
                 <div class="space-y-1">
-                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Showcase Category</label>
-                  <select id="service-category-input" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required>
-                    <option value="Wedding">Wedding</option>
-                    <option value="Party">Party</option>
-                    <option value="Sport">Sport</option>
-                    <option value="Other">Other</option>
-                  </select>
+                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Email Address</label>
+                  <input id="settings-email" type="email" placeholder="admin@aurelian.com" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
                 </div>
               </div>
-              
-              <div class="space-y-1">
-                <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Curation Description</label>
-                <textarea id="service-desc-input" placeholder="Outline the thematic curation, design philosophy, and artistic value..." rows="3" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37] resize-none" required></textarea>
-              </div>
-
-              <!-- Media Cloudinary Uploader -->
-              <div class="space-y-2">
-                <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Media Showcase (Image)</label>
-                <div class="flex flex-col md:flex-row gap-4 items-center">
-                  <div class="w-full flex-1">
-                    <input id="service-image-file" type="file" accept="image/*" onchange="uploadMediaFile()" class="hidden" />
-                    <button type="button" onclick="document.getElementById('service-image-file').click()" class="w-full border border-dashed border-[#d4af37]/30 rounded-lg p-5 flex flex-col items-center justify-center bg-black/20 hover:bg-[#d4af37]/5 transition-all text-[#ede9e0]/60 hover:text-[#ede9e0]">
-                      <span id="upload-icon" class="material-symbols-outlined text-[32px] text-[#d4af37] mb-2">cloud_upload</span>
-                      <span id="upload-text" class="text-xs font-label-sm uppercase tracking-widest">Select Image Asset</span>
-                    </button>
-                  </div>
-                  
-                  <div class="w-full md:w-[150px] h-[100px] border border-[#d4af37]/20 rounded bg-black/40 flex items-center justify-center overflow-hidden">
-                    <img id="service-image-preview" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover opacity-60" />
-                  </div>
+              <div class="border-t border-[#d4af37]/10 pt-4 space-y-4">
+                <h4 class="font-headline-md text-sm text-[#d4af37] tracking-wider">Change Password Security (Optional)</h4>
+                <div class="space-y-1">
+                  <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">New Password Selection</label>
+                  <input id="settings-password" type="password" placeholder="Leave empty to keep existing password" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-body-md text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" />
                 </div>
-                <input id="service-image-url" type="hidden" required />
               </div>
-
-              <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
-                <button type="button" onclick="toggleServiceForm(false)" class="border border-[#ede9e0]/30 px-6 py-3 rounded-sm text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:bg-[#ede9e0]/10">
-                  Cancel
-                </button>
-                <button type="submit" class="gradient-btn-gold px-8 py-3 rounded-sm text-xs font-label-sm uppercase tracking-wider">
-                  Save Curation
+              <div class="flex justify-end pt-4">
+                <button type="submit" class="gradient-btn-gold px-8 py-3.5 rounded-sm text-xs font-label-sm uppercase tracking-wider">
+                  Update Settings
                 </button>
               </div>
             </form>
           </div>
+        </div>
 
-          <!-- Services Grid Container -->
-          <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Loading Indicator -->
-            <div class="col-span-2 glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
-              <div class="animate-pulse flex flex-col items-center">
-                <span class="material-symbols-outlined text-[48px] text-[#d4af37]/40 mb-3 animate-spin">refresh</span>
-                <p class="font-label-sm text-[11px] tracking-widest uppercase">Syncing Catalog...</p>
-              </div>
-            </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ MODALS PORTALS CONTAINER ══════════════════ -->
+
+  <!-- 1. EVENT CREATOR/EDIT MODAL -->
+  <div id="modal-event-form" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80 px-4">
+    <div class="glass-card max-w-2xl w-full p-8 rounded-2xl shadow-2xl border border-[#d4af37]/30 max-h-[90vh] overflow-y-auto">
+      <h3 id="event-form-title" class="font-headline-md text-2xl text-[#d4af37] mb-6">Schedule Luxury Event Portfolio</h3>
+      <form id="event-input-form" class="space-y-6">
+        <input type="hidden" id="event-form-id" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Event Name</label>
+            <input id="evt-name" type="text" placeholder="E.g. Champagne Sky Gala" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Prospect Client Name</label>
+            <input id="evt-client" type="text" placeholder="E.g. Lord Harrington" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
           </div>
         </div>
 
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Showcase Category</label>
+            <select id="evt-type" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required>
+              <option value="Wedding">Wedding</option>
+              <option value="Party">Party</option>
+              <option value="Sport">Sport</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Schedule Event Date</label>
+            <input id="evt-date" type="date" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Venue Location</label>
+            <input id="evt-venue" type="text" placeholder="E.g. Imperial Plaza" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Event Curation Budget ($)</label>
+            <input id="evt-budget" type="number" placeholder="50000" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Assigned Team Group</label>
+            <input id="evt-team" type="text" placeholder="E.g. Aurelian Luxury Team" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Planning Status</label>
+            <select id="evt-status" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]">
+              <option value="Planning">Planning</option>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
+          <button type="button" onclick="closeEventFormModal()" class="border border-[#ede9e0]/30 px-6 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:bg-[#ede9e0]/10">
+            Cancel
+          </button>
+          <button type="submit" class="gradient-btn-gold px-8 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider">
+            Confirm Event
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. TASK CREATOR/EDIT MODAL -->
+  <div id="modal-task-form" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80 px-4">
+    <div class="glass-card max-w-lg w-full p-8 rounded-2xl shadow-2xl border border-[#d4af37]/30 max-h-[90vh] overflow-y-auto">
+      <h3 id="task-form-title" class="font-headline-md text-2xl text-[#d4af37] mb-6">Delegate Operations Task</h3>
+      <form id="task-input-form" class="space-y-6">
+        <input type="hidden" id="task-form-id" />
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Task Title</label>
+          <input id="tsk-title" type="text" placeholder="E.g. Arrange Champagne Caterer" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Assigned Operations Employee</label>
+          <select id="tsk-assignee" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required>
+            <option value="" disabled selected>Select active operations member</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Priority Level</label>
+            <select id="tsk-priority" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Target Due Date</label>
+            <input id="tsk-date" type="date" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Execution Status</label>
+            <select id="tsk-status" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]">
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Curation Specifications</label>
+          <textarea id="tsk-desc" placeholder="Outline specific operations timelines or notes..." rows="3" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37] resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
+          <button type="button" onclick="closeTaskFormModal()" class="border border-[#ede9e0]/30 px-6 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:bg-[#ede9e0]/10">
+            Cancel
+          </button>
+          <button type="submit" class="gradient-btn-gold px-8 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider">
+            Confirm Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. EMPLOYEE ADD/EDIT MODAL -->
+  <div id="modal-employee-form" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80 px-4">
+    <div class="glass-card max-w-lg w-full p-8 rounded-2xl shadow-2xl border border-[#d4af37]/30 max-h-[90vh] overflow-y-auto">
+      <h3 id="employee-form-title" class="font-headline-md text-2xl text-[#d4af37] mb-6">Register Operations Employee</h3>
+      <form id="employee-input-form" class="space-y-6">
+        <input type="hidden" id="emp-form-id" />
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Employee Full Name</label>
+          <input id="emp-name" type="text" placeholder="E.g. Lady Genevieve" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+        </div>
+        <div class="space-y-1">
+          <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Email Address</label>
+          <input id="emp-email" type="email" placeholder="genevieve@aurelian.com" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Designation / Role</label>
+            <input id="emp-role" type="text" placeholder="E.g. Floral Curation Specialist" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" required />
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Phone Contact</label>
+            <input id="emp-phone" type="tel" placeholder="+91 99999 99999" class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Employee Profile Photo URL</label>
+            <input id="emp-photo" type="text" placeholder="https://images.unsplash.com/photo-..." class="w-full bg-black/40 border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-label-sm text-[10px] uppercase text-[#ede9e0]/60 tracking-wider">Directory Status</label>
+            <select id="emp-status" class="w-full bg-[#0c0b09] border border-[#d4af37]/20 rounded p-3 text-xs text-[#ede9e0] focus:ring-0 focus:border-[#d4af37]">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
+          <button type="button" onclick="closeEmployeeFormModal()" class="border border-[#ede9e0]/30 px-6 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:bg-[#ede9e0]/10">
+            Cancel
+          </button>
+          <button type="submit" class="gradient-btn-gold px-8 py-3 rounded-sm text-[10px] font-label-sm uppercase tracking-wider">
+            Register Employee
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. DETAILED VIEW RECORD MODAL -->
+  <div id="modal-details-view" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/80 px-4">
+    <div class="glass-card max-w-lg w-full p-8 rounded-2xl shadow-2xl border border-[#d4af37]/30 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-[#d4af37]/10 pb-4 mb-6">
+        <h3 id="details-modal-title" class="font-headline-md text-2xl text-[#d4af37]">Prospect Curation details</h3>
+        <button onclick="closeDetailsModal()" class="text-[#ede9e0]/40 hover:text-[#ede9e0] transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div id="details-modal-content" class="space-y-6 text-xs text-[#ede9e0]/80">
+        <!-- Rendered dynamically -->
+      </div>
+      <div class="flex justify-end gap-4 mt-8 border-t border-[#d4af37]/10 pt-6">
+        <button type="button" onclick="closeDetailsModal()" class="gradient-btn-gold px-6 py-2.5 rounded-sm text-[10px] font-label-sm uppercase tracking-wider">
+          Acknowledge
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- Floating Toast System -->
-  <div id="toast-container" class="fixed bottom-8 right-8 z-50 flex flex-col gap-4 max-w-sm w-full px-4 md:px-0"></div>
-
-  <!-- ══════════════════ CORE CONTROLLER SCRIPTS ══════════════════ -->
+  <!-- ══════════════════ CORE SYSTEM CONTROLLERS ══════════════════ -->
   <script>
     const API_BASE = '/api';
-    let CURRENT_TAB = 'inquiries';
+    let CURRENT_TAB = 'dashboard';
     let AUTH_TOKEN = null;
 
-    // Toast Notice dispatch
+    // Toast alerts helper
     function showToast(message, isSuccess = true) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
@@ -284,7 +699,7 @@
         </span>
         <div class="flex-1">
           <p class="font-label-sm text-[10px] uppercase tracking-wider ${isSuccess ? 'text-[#d4af37]' : 'text-red-500'} font-bold mb-1">
-            ${isSuccess ? 'System Alert' : 'Notice'}
+            ${isSuccess ? 'Aurelian Concierge' : 'Notice'}
           </p>
           <p class="font-body-md text-[13px] text-[#ede9e0]/70">${message}</p>
         </div>
@@ -301,7 +716,7 @@
       }, 5000);
     }
 
-    // Checking authentication state
+    // Check token sessions on startup
     document.addEventListener('DOMContentLoaded', () => {
       const storedToken = localStorage.getItem('auth_token');
       const storedUser = localStorage.getItem('auth_user');
@@ -315,19 +730,27 @@
             document.getElementById('auth-panel').classList.add('hidden');
             document.getElementById('dashboard-panel').classList.remove('hidden');
             
-            // Trigger loading panel data
-            loadInquiries();
-            loadServices();
+            // Route to correct tab based on pathname URL
+            const path = window.location.pathname;
+            const tab = path.replace('/admin/', '');
+            const validTabs = ['dashboard', 'events', 'inquiries', 'tasks', 'employees', 'analytics', 'settings'];
+            if (validTabs.includes(tab)) {
+              switchTab(tab);
+            } else {
+              switchTab('dashboard');
+            }
           } else {
             handleLogout();
           }
         } catch (e) {
           handleLogout();
         }
+      } else {
+        handleLogout();
       }
     });
 
-    // Handle Authentication Login Submission
+    // Login logic
     const authForm = document.getElementById('auth-form');
     authForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -335,12 +758,7 @@
       const originalText = btn.innerHTML;
       
       btn.disabled = true;
-      btn.innerHTML = `
-        <svg class="animate-spin h-4 w-4 text-current mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-        </svg>
-      `;
+      btn.innerHTML = 'Authorizing...';
       
       const email = document.getElementById('auth-email').value;
       const password = document.getElementById('auth-password').value;
@@ -348,7 +766,7 @@
       errorBox.classList.add('hidden');
       
       try {
-        const res = await fetch(`${API_BASE}/auth/login`, {
+        const res = await fetch(`${API_BASE}/admin/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
@@ -371,9 +789,7 @@
           document.getElementById('auth-panel').classList.add('hidden');
           document.getElementById('dashboard-panel').classList.remove('hidden');
           showToast('Administrative authorization granted.', true);
-          
-          loadInquiries();
-          loadServices();
+          switchTab('dashboard');
         } else {
           errorBox.textContent = data.error || 'Invalid credentials provided.';
           errorBox.classList.remove('hidden');
@@ -388,7 +804,6 @@
       }
     });
 
-    // Handle Admin Sign Out
     function handleLogout() {
       AUTH_TOKEN = null;
       localStorage.removeItem('auth_token');
@@ -396,42 +811,98 @@
       document.getElementById('dashboard-panel').classList.add('hidden');
       document.getElementById('auth-panel').classList.remove('hidden');
       authForm.reset();
+      
+      // Update history path to login page
+      window.history.pushState({}, '', '/admin/login');
+      
       showToast('Logged out of control center.', true);
     }
 
     // Switch Panel Tabs
     function switchTab(tabName) {
       CURRENT_TAB = tabName;
-      const btnInquiries = document.getElementById('tab-inquiries-btn');
-      const btnServices = document.getElementById('tab-services-btn');
       
-      const panelInquiries = document.getElementById('panel-inquiries');
-      const panelServices = document.getElementById('panel-services');
-      
-      if (tabName === 'inquiries') {
-        btnInquiries.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all";
-        btnServices.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all";
+      // Hide all panels
+      const panels = ['dashboard', 'events', 'inquiries', 'tasks', 'employees', 'analytics', 'settings'];
+      panels.forEach(p => {
+        document.getElementById(`panel-${p}`).classList.add('hidden');
         
-        panelInquiries.classList.remove('hidden');
-        panelServices.classList.add('hidden');
-        loadInquiries();
-      } else {
-        btnServices.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/30 bg-[#d4af37]/5 text-[#d4af37] text-left transition-all";
-        btnInquiries.className = "w-full flex items-center justify-between p-5 rounded-lg border border-[#d4af37]/10 bg-transparent text-[#ede9e0]/70 text-left hover:border-[#d4af37]/30 transition-all";
-        
-        panelServices.classList.remove('hidden');
-        panelInquiries.classList.add('hidden');
-        loadServices();
+        const btn = document.getElementById(`tab-${p}-btn`);
+        if (btn) {
+          btn.className = "w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#ede9e0]/70 hover:text-[#d4af37] hover:bg-[#d4af37]/5 border border-transparent hover:border-[#d4af37]/10 transition-all";
+        }
+      });
+
+      // Show active panel & button highlight
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tabName}-btn`);
+      if (activeBtn) {
+        activeBtn.className = "w-full flex items-center gap-4 px-4 py-3.5 rounded-lg text-xs font-label-sm uppercase tracking-wider text-[#d4af37] bg-[#d4af37]/5 border border-[#d4af37]/20 transition-all";
       }
+
+      // Update browser URL dynamically without full page reload
+      window.history.pushState({}, '', `/admin/${tabName}`);
+
+      // Load specific tab data dynamically
+      if (tabName === 'dashboard') loadDashboardData();
+      else if (tabName === 'events') loadEvents();
+      else if (tabName === 'inquiries') loadInquiriesPanel();
+      else if (tabName === 'tasks') loadTasks();
+      else if (tabName === 'employees') loadEmployees();
+      else if (tabName === 'analytics') loadAnalyticsPanel();
+      else if (tabName === 'settings') loadSettingsPanel();
     }
 
-    // ══════════════════ INQUIRIES SUBSYSTEM ══════════════════
-    async function loadInquiries() {
-      const container = document.getElementById('inquiries-container');
-      const badge = document.getElementById('inquiry-count-badge');
+    // Helpers
+    function formatDate(dateVal) {
+      if (!dateVal) return 'N/A';
+      return new Date(dateVal).toLocaleDateString('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric'
+      });
+    }
+
+    function formatFullDate(dateVal) {
+      if (!dateVal) return 'N/A';
+      return new Date(dateVal).toLocaleDateString('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+    }
+
+    function getStatusColor(status) {
+      const colors = {
+        New: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+        Contacted: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+        'In Progress': 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+        Ongoing: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+        Confirmed: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+        Completed: 'bg-teal-500/10 text-teal-400 border-teal-500/30',
+        Rejected: 'bg-red-500/10 text-red-400 border-red-500/30',
+        Cancelled: 'bg-red-500/10 text-red-400 border-red-500/30',
+        Planning: 'bg-orange-500/10 text-orange-400 border-orange-500/30',
+        Active: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+        Inactive: 'bg-red-500/10 text-red-400 border-red-500/30'
+      };
+      return colors[status] || 'bg-neutral-500/10 text-neutral-400 border-neutral-500/30';
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ══════════════════ PANEL CONTROLLER: 1. DASHBOARD OVERVIEW ══════════════════
+    async function loadDashboardData() {
+      const recentTbody = document.getElementById('dashboard-inquiries-tbody');
+      const activityFeed = document.getElementById('dashboard-activities-list');
+      const inquiryBadge = document.getElementById('inquiry-count-badge');
       
       try {
-        const res = await fetch(`${API_BASE}/inquiries`, {
+        const res = await fetch(`${API_BASE}/dashboard/stats`, {
           headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
         });
         
@@ -441,222 +912,155 @@
         }
         
         const data = await res.json();
-        if (data.success && data.inquiries) {
-          badge.textContent = data.inquiries.length;
+        if (data.success) {
+          // Counter elements
+          document.getElementById('stat-total-inquiries').textContent = data.stats.totalInquiries;
+          document.getElementById('stat-active-events').textContent = data.stats.activeEvents;
+          document.getElementById('stat-pending-tasks').textContent = data.stats.pendingTasks;
+          document.getElementById('stat-completed-events').textContent = data.stats.completedEvents;
           
-          if (data.inquiries.length === 0) {
-            container.innerHTML = `
-              <div class="glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
-                <span class="material-symbols-outlined text-[36px] mb-2 text-[#d4af37]">mail_lock</span>
-                <p class="font-label-sm text-xs tracking-wider uppercase">Curation Inbox Empty</p>
-              </div>
-            `;
-            return;
-          }
-          
-          container.innerHTML = '';
-          data.inquiries.forEach(inquiry => {
-            const dateStr = new Date(inquiry.createdAt).toLocaleDateString('en-US', {
-              year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          inquiryBadge.textContent = data.stats.totalInquiries;
+
+          // Recent inquiries table
+          if (data.recentInquiries.length === 0) {
+            recentTbody.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-[#ede9e0]/40 italic">Inquiry inbox is empty.</td></tr>`;
+          } else {
+            recentTbody.innerHTML = '';
+            data.recentInquiries.forEach(inq => {
+              const row = document.createElement('tr');
+              row.className = 'border-b border-[#d4af37]/5 hover:bg-[#d4af37]/3 transition-colors';
+              row.innerHTML = `
+                <td class="p-4 font-headline-md text-sm text-[#ede9e0]">${inq.name}</td>
+                <td class="p-4 text-[#ede9e0]/60">${formatDate(inq.createdAt)}</td>
+                <td class="p-4"><span class="px-2 py-0.5 rounded border ${getStatusColor(inq.eventType)} text-[9px] uppercase tracking-wider">${inq.eventType}</span></td>
+                <td class="p-4"><span class="px-2.5 py-0.5 rounded border ${getStatusColor(inq.status)} text-[9px] uppercase tracking-wider">${inq.status}</span></td>
+                <td class="p-4 text-right flex justify-end gap-2">
+                  <button onclick="viewInquiryDetails('${inq._id}')" class="border border-[#d4af37]/35 px-3 py-1 rounded text-[9px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Details</button>
+                </td>
+              `;
+              recentTbody.appendChild(row);
             });
-            
-            const card = document.createElement('div');
-            card.className = 'glass-card p-6 rounded-xl border border-[#d4af37]/15 hover:border-[#d4af37]/30 transition-all flex flex-col gap-4';
-            card.innerHTML = `
-              <div class="flex flex-wrap justify-between items-start gap-2 border-b border-[#d4af37]/10 pb-3">
-                <div>
-                  <h4 class="font-headline-md text-xl text-[#ede9e0]">${inquiry.name}</h4>
-                  <p class="text-[10px] text-[#ede9e0]/40 uppercase tracking-widest mt-0.5">${dateStr}</p>
+          }
+
+          // Combined log activities feed
+          if (data.recentActivities.length === 0) {
+            activityFeed.innerHTML = `<p class="text-xs text-[#ede9e0]/40 italic text-center py-6">No recent actions recorded.</p>`;
+          } else {
+            activityFeed.innerHTML = '';
+            data.recentActivities.forEach(act => {
+              const icon = act.type === 'inquiry' ? 'mail' : act.type === 'event' ? 'celebration' : 'assignment';
+              const border = act.type === 'inquiry' ? 'border-blue-500/20' : act.type === 'event' ? 'border-[#d4af37]/20' : 'border-indigo-500/20';
+              const div = document.createElement('div');
+              div.className = `flex gap-4 items-start p-3.5 rounded-lg border bg-[#d4af37]/2 ${border}`;
+              div.innerHTML = `
+                <span class="material-symbols-outlined text-[18px] text-[#d4af37] pt-0.5">${icon}</span>
+                <div class="flex-1 min-w-0">
+                  <h4 class="text-xs font-bold text-[#ede9e0] truncate">${act.title}</h4>
+                  <p class="text-[10px] text-[#ede9e0]/50 mt-0.5">${act.desc}</p>
+                  <span class="text-[8px] text-[#ede9e0]/30 uppercase block mt-1">${formatDate(act.time)}</span>
                 </div>
-                <span class="px-2.5 py-0.5 bg-[#d4af37]/10 text-[#d4af37] border border-[#d4af37]/30 text-[9px] font-bold rounded uppercase tracking-widest">
-                  ${inquiry.eventType} Request
-                </span>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-label-sm">
-                <div class="flex items-center gap-2 text-[#ede9e0]/70">
-                  <span class="material-symbols-outlined text-sm text-[#d4af37]">mail</span>
-                  <a href="mailto:${inquiry.email}" class="hover:text-[#d4af37] transition-colors">${inquiry.email}</a>
-                </div>
-                <div class="flex items-center gap-2 text-[#ede9e0]/70">
-                  <span class="material-symbols-outlined text-sm text-[#d4af37]">phone</span>
-                  <a href="tel:${inquiry.phone}" class="hover:text-[#d4af37] transition-colors">${inquiry.phone}</a>
-                </div>
-              </div>
-              <div class="bg-black/35 rounded-lg p-4 text-xs text-[#ede9e0]/70 italic leading-relaxed border border-[#d4af37]/5">
-                "${inquiry.message.replace(/\n/g, '<br>')}"
-              </div>
-              <div class="flex justify-end border-t border-[#d4af37]/10 pt-3">
-                <button onclick="deleteInquiry('${inquiry._id}')" class="flex items-center gap-1.5 border border-red-500/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">
-                  <span class="material-symbols-outlined text-[14px]">delete</span>
-                  Delete Inquiry
-                </button>
-              </div>
-            `;
-            container.appendChild(card);
-          });
+              `;
+              activityFeed.appendChild(div);
+            });
+          }
         }
       } catch (err) {
         console.error(err);
-        showToast('Error syncing inquiries.', false);
+        showToast('Error syncing dashboard metrics.', false);
       }
     }
 
-    // ══════════════════ SERVICES CATALOG SUBSYSTEM ══════════════════
-    async function loadServices() {
-      const container = document.getElementById('services-container');
+    // ══════════════════ PANEL CONTROLLER: 2. EVENTS CRUD ══════════════════
+    async function loadEvents() {
+      const tbody = document.getElementById('events-list-tbody');
       
       try {
-        const res = await fetch(`${API_BASE}/services`);
+        const res = await fetch(`${API_BASE}/events`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
         const data = await res.json();
         
-        if (data.success && data.services) {
-          if (data.services.length === 0) {
-            container.innerHTML = `
-              <div class="col-span-2 glass-card p-12 text-center text-[#ede9e0]/40 rounded-xl">
-                <span class="material-symbols-outlined text-[36px] mb-2 text-[#d4af37]">design_services</span>
-                <p class="font-label-sm text-xs tracking-wider uppercase">Catalog is empty</p>
-              </div>
-            `;
+        if (data.success && data.events) {
+          if (data.events.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-[#ede9e0]/40 italic">Event catalog is empty. Create one below.</td></tr>`;
             return;
           }
           
-          container.innerHTML = '';
-          data.services.forEach(service => {
-            const card = document.createElement('div');
-            card.className = 'glass-card p-5 rounded-xl border border-[#d4af37]/15 hover:border-[#d4af37]/35 transition-all flex flex-col justify-between';
-            card.innerHTML = `
-              <div class="space-y-4">
-                <div class="h-[160px] w-full overflow-hidden rounded bg-black/40 border border-[#d4af37]/10">
-                  <img src="${service.image}" class="w-full h-full object-cover opacity-80" alt="${service.title}" />
-                </div>
-                <div>
-                  <div class="flex items-center justify-between">
-                    <span class="text-[9px] border border-[#d4af37]/45 px-2 py-0.5 rounded text-[#d4af37] font-bold uppercase tracking-widest">
-                      ${service.category}
-                    </span>
-                  </div>
-                  <h4 class="font-headline-md text-xl text-[#ede9e0] mt-2">${service.title}</h4>
-                  <p class="text-xs text-[#ede9e0]/60 line-clamp-3 mt-2 leading-relaxed">${service.description}</p>
-                </div>
-              </div>
-              <div class="flex justify-end gap-3 mt-6 border-t border-[#d4af37]/10 pt-4">
-                <button onclick="editService('${service._id}', '${escapeHtml(service.title)}', '${service.category}', '${escapeHtml(service.description)}', '${service.image}')" class="flex items-center gap-1.5 border border-[#d4af37]/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">
-                  <span class="material-symbols-outlined text-[14px]">edit</span>
-                  Edit
-                </button>
-                <button onclick="deleteService('${service._id}')" class="flex items-center gap-1.5 border border-red-500/40 px-3.5 py-1.5 rounded text-[10px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">
-                  <span class="material-symbols-outlined text-[14px]">delete</span>
-                  Delete
-                </button>
-              </div>
+          tbody.innerHTML = '';
+          data.events.forEach(evt => {
+            const row = document.createElement('tr');
+            row.className = 'border-b border-[#d4af37]/5 hover:bg-[#d4af37]/3 transition-colors';
+            row.innerHTML = `
+              <td class="p-4 font-headline-md text-sm text-[#ede9e0]">${evt.eventName}</td>
+              <td class="p-4 text-[#ede9e0]/70">${evt.clientName}</td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded border ${getStatusColor(evt.eventType)} text-[9px] uppercase tracking-wider">${evt.eventType}</span></td>
+              <td class="p-4 text-[#ede9e0]/70">${formatDate(evt.eventDate)}</td>
+              <td class="p-4">
+                <div class="font-bold text-[#ede9e0]/80">${evt.venue}</div>
+                <div class="text-[10px] text-[#d4af37] font-semibold mt-0.5">$${evt.budget.toLocaleString()}</div>
+              </td>
+              <td class="p-4 text-[#ede9e0]/70">${evt.assignedTeam}</td>
+              <td class="p-4"><span class="px-2.5 py-0.5 rounded border ${getStatusColor(evt.status)} text-[9px] uppercase tracking-wider">${evt.status}</span></td>
+              <td class="p-4 text-right flex justify-end gap-2 pt-5">
+                <button onclick="editEventSetup('${evt._id}', '${escapeHtml(evt.eventName)}', '${escapeHtml(evt.clientName)}', '${evt.eventType}', '${evt.eventDate}', '${escapeHtml(evt.venue)}', ${evt.budget}, '${escapeHtml(evt.assignedTeam)}', '${evt.status}')" class="border border-[#d4af37]/35 px-3 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Edit</button>
+                <button onclick="deleteEvent('${evt._id}')" class="border border-red-500/30 px-3 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">Delete</button>
+              </td>
             `;
-            container.appendChild(card);
+            tbody.appendChild(row);
           });
         }
       } catch (err) {
         console.error(err);
-        showToast('Error syncing catalog.', false);
+        showToast('Error syncing event lists.', false);
       }
     }
 
-    // Toggle service creator form
-    function toggleServiceForm(show, serviceObj = null) {
-      const panel = document.getElementById('service-form-panel');
-      const form = document.getElementById('service-form');
-      const formTitle = document.getElementById('form-title');
-      
-      if (show) {
-        form.reset();
-        document.getElementById('service-id').value = '';
-        document.getElementById('service-image-url').value = '';
-        document.getElementById('service-image-preview').src = 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800';
-        document.getElementById('upload-text').textContent = 'Select Image Asset';
-        document.getElementById('upload-icon').textContent = 'cloud_upload';
-        
-        if (serviceObj) {
-          formTitle.textContent = 'Edit Luxury Curation';
-          document.getElementById('service-id').value = serviceObj.id;
-          document.getElementById('service-title-input').value = serviceObj.title;
-          document.getElementById('service-category-input').value = serviceObj.category;
-          document.getElementById('service-desc-input').value = serviceObj.description;
-          document.getElementById('service-image-url').value = serviceObj.image;
-          document.getElementById('service-image-preview').src = serviceObj.image;
-          document.getElementById('upload-text').textContent = 'Replace Image Asset';
-        } else {
-          formTitle.textContent = 'Create Luxury Event';
-        }
-        
-        panel.classList.remove('hidden');
-        panel.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        panel.classList.add('hidden');
-        form.reset();
-      }
+    // Modal forms Event triggers
+    function openEventFormModal() {
+      const modal = document.getElementById('modal-event-form');
+      const form = document.getElementById('event-input-form');
+      document.getElementById('event-form-title').textContent = 'Schedule Luxury Event Portfolio';
+      document.getElementById('event-form-id').value = '';
+      form.reset();
+      modal.classList.remove('hidden');
     }
 
-    // Upload Media Stream to Cloudinary
-    async function uploadMediaFile() {
-      const fileInput = document.getElementById('service-image-file');
-      const file = fileInput.files[0];
-      if (!file) return;
-      
-      const uploadText = document.getElementById('upload-text');
-      const uploadIcon = document.getElementById('upload-icon');
-      
-      uploadText.textContent = 'Streaming Asset...';
-      uploadIcon.textContent = 'progress_activity';
-      uploadIcon.classList.add('animate-spin');
-      
-      const formData = new FormData();
-      formData.append('file', file);
-      
-      try {
-        const res = await fetch(`${API_BASE}/upload`, {
-          method: 'POST',
-          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` },
-          body: formData
-        });
-        
-        const data = await res.json();
-        
-        if (res.ok && data.success) {
-          document.getElementById('service-image-url').value = data.url;
-          document.getElementById('service-image-preview').src = data.url;
-          uploadText.textContent = 'Media Stream Synced!';
-          showToast('Media stream successfully stored.', true);
-        } else {
-          showToast(data.error || 'Media streaming failed.', false);
-          uploadText.textContent = 'Select Image Asset';
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Connection error during upload stream.', false);
-        uploadText.textContent = 'Select Image Asset';
-      } finally {
-        uploadIcon.classList.remove('animate-spin');
-        uploadIcon.textContent = 'cloud_done';
-      }
+    function editEventSetup(id, name, client, type, date, venue, budget, team, status) {
+      openEventFormModal();
+      document.getElementById('event-form-title').textContent = 'Edit Luxury Event Details';
+      document.getElementById('event-form-id').value = id;
+      document.getElementById('evt-name').value = name;
+      document.getElementById('evt-client').value = client;
+      document.getElementById('evt-type').value = type;
+      // Strip time if any from ISODate string
+      document.getElementById('evt-date').value = date ? date.split('T')[0] : '';
+      document.getElementById('evt-venue').value = venue;
+      document.getElementById('evt-budget').value = budget;
+      document.getElementById('evt-team').value = team;
+      document.getElementById('evt-status').value = status;
     }
 
-    // Handle Service Form Submission (Create or Update)
-    const serviceForm = document.getElementById('service-form');
-    serviceForm.addEventListener('submit', async (e) => {
+    function closeEventFormModal() {
+      document.getElementById('modal-event-form').classList.add('hidden');
+    }
+
+    const eventFormSubmit = document.getElementById('event-input-form');
+    eventFormSubmit.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      const id = document.getElementById('service-id').value;
-      const title = document.getElementById('service-title-input').value;
-      const category = document.getElementById('service-category-input').value;
-      const description = document.getElementById('service-desc-input').value;
-      const image = document.getElementById('service-image-url').value;
-      
-      if (!image) {
-        showToast('Please select and upload a media showcase image.', false);
-        return;
-      }
-      
-      const endpoint = id ? `${API_BASE}/services/${id}` : `${API_BASE}/services`;
+      const id = document.getElementById('event-form-id').value;
+      const eventName = document.getElementById('evt-name').value;
+      const clientName = document.getElementById('evt-client').value;
+      const eventType = document.getElementById('evt-type').value;
+      const eventDate = document.getElementById('evt-date').value;
+      const venue = document.getElementById('evt-venue').value;
+      const budget = parseFloat(document.getElementById('evt-budget').value);
+      const assignedTeam = document.getElementById('evt-team').value;
+      const status = document.getElementById('evt-status').value;
+
+      const endpoint = id ? `${API_BASE}/events/${id}` : `${API_BASE}/events`;
       const method = id ? 'PUT' : 'POST';
-      
+
       try {
         const res = await fetch(endpoint, {
           method,
@@ -664,59 +1068,211 @@
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${AUTH_TOKEN}`
           },
-          body: JSON.stringify({ title, category, description, image })
+          body: JSON.stringify({ eventName, clientName, eventType, eventDate, venue, budget, assignedTeam, status })
         });
         
         const data = await res.json();
         if (res.ok && data.success) {
-          showToast(id ? 'Curation successfully updated.' : 'Curation successfully created.', true);
-          toggleServiceForm(false);
-          loadServices();
+          showToast(id ? 'Event details successfully updated.' : 'Luxury event scheduled successfully.', true);
+          closeEventFormModal();
+          loadEvents();
         } else {
-          showToast(data.error || 'Failed to save curation.', false);
+          showToast(data.error || 'Failed to submit event details.', false);
         }
       } catch (err) {
         console.error(err);
-        showToast('Connection error while saving curation.', false);
+        showToast('Connection error during event saving.', false);
       }
     });
 
-    // Trigger Edit Curation Setup
-    function editService(id, title, category, description, image) {
-      toggleServiceForm(true, { id, title, category, description, image });
-    }
-
-    // Delete Service Trigger
-    async function deleteService(id) {
-      const confirmDelete = confirm('Are you sure you want to permanently delete this luxury curation? This action is irreversible.');
+    async function deleteEvent(id) {
+      const confirmDelete = confirm('Are you sure you want to permanently delete this event? This action cannot be undone.');
       if (!confirmDelete) return;
-      
+
       try {
-        const res = await fetch(`${API_BASE}/services/${id}`, {
+        const res = await fetch(`${API_BASE}/events/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
         });
-        
         const data = await res.json();
         if (res.ok && data.success) {
-          showToast('Curation deleted successfully.', true);
-          loadServices();
+          showToast('Event permanently deleted.', true);
+          loadEvents();
         } else {
-          showToast(data.error || 'Failed to delete curation.', false);
+          showToast(data.error || 'Failed to delete event.', false);
         }
       } catch (err) {
         console.error(err);
-        showToast('Connection error while deleting curation.', false);
+        showToast('Connection error during event deletion.', false);
       }
     }
 
-    // Delete Inquiry Trigger
+
+    // ══════════════════ PANEL CONTROLLER: 3. INQUIRIES MANAGEMENT ══════════════════
+    async function loadInquiriesPanel() {
+      const tbody = document.getElementById('inquiries-panel-tbody');
+      
+      try {
+        const res = await fetch(`${API_BASE}/inquiries`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.inquiries) {
+          if (data.inquiries.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-[#ede9e0]/40 italic">Inbox is empty.</td></tr>`;
+            return;
+          }
+          
+          tbody.innerHTML = '';
+          data.inquiries.forEach(inq => {
+            const budgetText = inq.budget ? `$${inq.budget.toLocaleString()}` : 'N/A';
+            const dateText = inq.eventDate ? formatDate(inq.eventDate) : 'N/A';
+            
+            const row = document.createElement('tr');
+            row.className = 'border-b border-[#d4af37]/5 hover:bg-[#d4af37]/3 transition-colors';
+            row.innerHTML = `
+              <td class="p-4 font-headline-md text-sm text-[#ede9e0]">
+                <div>${inq.name}</div>
+                <div class="text-[10px] text-[#ede9e0]/40 mt-1 font-semibold flex flex-col gap-0.5">
+                  <a href="mailto:${inq.email}" class="hover:underline">${inq.email}</a>
+                  <a href="tel:${inq.phone}" class="hover:underline">${inq.phone}</a>
+                </div>
+              </td>
+              <td class="p-4"><span class="px-2 py-0.5 rounded border ${getStatusColor(inq.eventType)} text-[9px] uppercase tracking-wider">${inq.eventType}</span></td>
+              <td class="p-4 text-[#ede9e0]/70">${dateText}</td>
+              <td class="p-4 font-semibold text-[#d4af37]">${budgetText}</td>
+              <td class="p-4 text-[#ede9e0]/60 max-w-[200px] truncate leading-relaxed" title="${escapeHtml(inq.message)}">${inq.message}</td>
+              <td class="p-4">
+                <select onchange="updateInquiryStatus('${inq._id}', this.value)" class="bg-[#0c0b09] border border-[#d4af37]/30 text-[10px] rounded px-2.5 py-1 text-[#ede9e0] focus:ring-0 focus:border-[#d4af37] cursor-pointer">
+                  <option value="New" ${inq.status === 'New' ? 'selected' : ''}>New</option>
+                  <option value="Contacted" ${inq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                  <option value="In Progress" ${inq.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                  <option value="Confirmed" ${inq.status === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                  <option value="Completed" ${inq.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                  <option value="Rejected" ${inq.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                </select>
+              </td>
+              <td class="p-4 text-right flex justify-end gap-2 pt-5">
+                <button onclick="viewInquiryDetails('${inq._id}')" class="border border-[#d4af37]/35 px-3 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">View</button>
+                <button onclick="deleteInquiry('${inq._id}')" class="border border-red-500/30 px-3 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">Delete</button>
+              </td>
+            `;
+            tbody.appendChild(row);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing inquiries panel.', false);
+      }
+    }
+
+    async function viewInquiryDetails(id) {
+      const modal = document.getElementById('modal-details-view');
+      const content = document.getElementById('details-modal-content');
+      
+      try {
+        // Fetch inquiries list or filter locally (fetching latest is safer)
+        const res = await fetch(`${API_BASE}/inquiries`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        const inquiry = data.inquiries.find(item => item._id === id);
+        
+        if (inquiry) {
+          document.getElementById('details-modal-title').textContent = 'Luxury Inquiry Specification';
+          content.innerHTML = `
+            <div class="grid grid-cols-2 gap-4 border-b border-[#d4af37]/15 pb-4">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Prospect Client</span>
+                <p class="font-headline-md text-base text-[#ede9e0]">${inquiry.name}</p>
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Event Category</span>
+                <p class="font-semibold text-xs text-[#d4af37] uppercase tracking-wider mt-0.5">${inquiry.eventType}</p>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4 border-b border-[#d4af37]/15 pb-4">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Email Address</span>
+                <a href="mailto:${inquiry.email}" class="text-xs hover:underline text-[#ede9e0]/80">${inquiry.email}</a>
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Phone Contact</span>
+                <a href="tel:${inquiry.phone}" class="text-xs hover:underline text-[#ede9e0]/80">${inquiry.phone}</a>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 border-b border-[#d4af37]/15 pb-4">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Event Date Target</span>
+                <p class="text-xs font-semibold text-[#ede9e0]">${inquiry.eventDate ? formatDate(inquiry.eventDate) : 'N/A'}</p>
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Budget Allocation</span>
+                <p class="text-xs font-semibold text-[#d4af37]">${inquiry.budget ? `$${inquiry.budget.toLocaleString()}` : 'N/A'}</p>
+              </div>
+            </div>
+
+            <div class="border-b border-[#d4af37]/15 pb-4">
+              <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Submission Message Target</span>
+              <p class="bg-black/30 p-3 rounded-lg border border-[#d4af37]/5 italic leading-relaxed text-[#ede9e0]/80 mt-1">${inquiry.message}</p>
+            </div>
+
+            <div class="flex justify-between items-center">
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Submission Date Log</span>
+                <p class="text-[10px] text-[#ede9e0]/50">${formatFullDate(inquiry.createdAt)}</p>
+              </div>
+              <div>
+                <span class="text-[9px] uppercase tracking-widest text-[#ede9e0]/40 font-bold block mb-0.5">Inbox Status</span>
+                <span class="px-2.5 py-0.5 rounded border ${getStatusColor(inquiry.status)} text-[9px] uppercase font-bold tracking-widest mt-1 block">${inquiry.status}</span>
+              </div>
+            </div>
+          `;
+          modal.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing details.', false);
+      }
+    }
+
+    function closeDetailsModal() {
+      document.getElementById('modal-details-view').classList.add('hidden');
+    }
+
+    async function updateInquiryStatus(id, newStatus) {
+      try {
+        const res = await fetch(`${API_BASE}/inquiries/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Inquiry status updated successfully.', true);
+          if (CURRENT_TAB === 'dashboard') loadDashboardData();
+          else loadInquiriesPanel();
+        } else {
+          showToast(data.error || 'Failed to update status.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error updating inquiry status.', false);
+      }
+    }
+
     async function deleteInquiry(id) {
       const confirmDelete = confirm('Are you sure you want to permanently delete this inquiry? This action is irreversible.');
       if (!confirmDelete) return;
       
       try {
-        const res = await fetch(`${API_BASE}/admin/inquiry/${id}`, {
+        const res = await fetch(`${API_BASE}/inquiries/${id}`, {
           method: 'DELETE',
           headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
         });
@@ -724,7 +1280,8 @@
         const data = await res.json();
         if (res.ok && data.success) {
           showToast('Inquiry deleted successfully.', true);
-          loadInquiries();
+          if (CURRENT_TAB === 'dashboard') loadDashboardData();
+          else loadInquiriesPanel();
         } else {
           showToast(data.error || 'Failed to delete inquiry.', false);
         }
@@ -734,15 +1291,525 @@
       }
     }
 
-    // Helper functions
-    function escapeHtml(text) {
-      return text
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
+    // ══════════════════ PANEL CONTROLLER: 4. TASK MANAGEMENT ══════════════════
+    async function loadTasks() {
+      const boardsContainer = document.getElementById('tasks-status-boards');
+      
+      try {
+        // Fetch active employees to populate Task Form selector
+        const empRes = await fetch(`${API_BASE}/employees`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const empData = await empRes.json();
+        const select = document.getElementById('tsk-assignee');
+        select.innerHTML = '<option value="" disabled selected>Select active operations member</option>';
+        if (empData.success && empData.employees) {
+          empData.employees.forEach(emp => {
+            if (emp.status === 'Active') {
+              const opt = document.createElement('option');
+              opt.value = emp.name;
+              opt.textContent = `${emp.name} (${emp.designation})`;
+              select.appendChild(opt);
+            }
+          });
+        }
+
+        // Fetch Tasks list
+        const res = await fetch(`${API_BASE}/tasks`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.tasks) {
+          const columns = {
+            Pending: [],
+            'In Progress': [],
+            Completed: []
+          };
+          
+          data.tasks.forEach(tsk => {
+            if (columns[tsk.status]) {
+              columns[tsk.status].push(tsk);
+            }
+          });
+
+          boardsContainer.innerHTML = '';
+          
+          Object.keys(columns).forEach(status => {
+            const tasks = columns[status];
+            const columnHeaderBg = status === 'Pending' ? 'border-orange-500/40 text-orange-400 bg-orange-500/5' : status === 'In Progress' ? 'border-indigo-500/40 text-indigo-400 bg-indigo-500/5' : 'border-emerald-500/40 text-emerald-400 bg-emerald-500/5';
+            
+            const board = document.createElement('div');
+            board.className = 'flex flex-col gap-4';
+            board.innerHTML = `
+              <div class="p-4 rounded-lg border flex items-center justify-between font-headline-md uppercase tracking-wider text-xs ${columnHeaderBg}">
+                <span>${status}</span>
+                <span class="bg-[#d4af37]/20 text-[#d4af37] font-bold px-2 py-0.5 rounded text-[10px]">${tasks.length}</span>
+              </div>
+              
+              <div class="flex flex-col gap-4 flex-1 min-h-[300px] bg-black/20 rounded-xl p-3 border border-[#d4af37]/5">
+                ${tasks.length === 0 ? '<p class="text-[10px] text-[#ede9e0]/20 text-center py-10 italic">No tasks listed</p>' : ''}
+                
+                ${tasks.map(tsk => {
+                  let priorityColor = 'text-green-400 bg-green-500/10 border-green-500/20';
+                  if (tsk.priority === 'Medium') priorityColor = 'text-blue-400 bg-blue-500/10 border-blue-500/20';
+                  else if (tsk.priority === 'High') priorityColor = 'text-orange-400 bg-orange-500/10 border-orange-500/20';
+                  else if (tsk.priority === 'Urgent') priorityColor = 'text-red-400 bg-red-500/10 border-red-500/20 animate-pulse';
+
+                  return `
+                    <div class="glass-card p-5 rounded-lg border border-[#d4af37]/10 flex flex-col justify-between hover:border-[#d4af37]/30 transition-all gap-4">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="px-2 py-0.5 rounded border text-[8px] font-bold uppercase tracking-widest ${priorityColor}">${tsk.priority} Priority</span>
+                          <span class="text-[9px] text-[#ede9e0]/40 font-bold">${formatDate(tsk.dueDate)}</span>
+                        </div>
+                        <h4 class="font-headline-md text-sm text-[#ede9e0] mt-3">${tsk.taskTitle}</h4>
+                        <p class="text-[10px] text-[#ede9e0]/60 line-clamp-3 mt-1 leading-relaxed">${escapeHtml(tsk.description)}</p>
+                      </div>
+                      
+                      <div class="border-t border-[#d4af37]/10 pt-3 flex items-center justify-between">
+                        <div class="flex items-center gap-1.5 text-[9px] text-[#ede9e0]/70 font-semibold">
+                          <span class="material-symbols-outlined text-[12px] text-[#d4af37]">person</span>
+                          <span>${tsk.assignedEmployee}</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-1.5">
+                          ${tsk.status !== 'Completed' ? `<button onclick="markTaskComplete('${tsk._id}')" class="w-6 h-6 border border-emerald-500/30 rounded flex items-center justify-center hover:bg-emerald-500/10 transition-colors text-emerald-400" title="Complete Task"><span class="material-symbols-outlined text-[14px]">done</span></button>` : ''}
+                          <button onclick="editTaskSetup('${tsk._id}', '${escapeHtml(tsk.taskTitle)}', '${escapeHtml(tsk.description)}', '${escapeHtml(tsk.assignedEmployee)}', '${tsk.priority}', '${tsk.dueDate}', '${tsk.status}')" class="w-6 h-6 border border-[#d4af37]/30 rounded flex items-center justify-center hover:bg-[#d4af37]/10 transition-colors text-[#d4af37]" title="Edit"><span class="material-symbols-outlined text-[14px]">edit</span></button>
+                          <button onclick="deleteTask('${tsk._id}')" class="w-6 h-6 border border-red-500/30 rounded flex items-center justify-center hover:bg-red-500/10 transition-colors text-red-400" title="Delete"><span class="material-symbols-outlined text-[14px]">delete</span></button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `;
+            boardsContainer.appendChild(board);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing tasks lists.', false);
+      }
     }
+
+    // Modal tasks triggers
+    function openTaskFormModal() {
+      const modal = document.getElementById('modal-task-form');
+      const form = document.getElementById('task-input-form');
+      document.getElementById('task-form-title').textContent = 'Delegate Operations Task';
+      document.getElementById('task-form-id').value = '';
+      form.reset();
+      modal.classList.remove('hidden');
+    }
+
+    function editTaskSetup(id, title, desc, assignee, priority, date, status) {
+      openTaskFormModal();
+      document.getElementById('task-form-title').textContent = 'Edit Operations Task';
+      document.getElementById('task-form-id').value = id;
+      document.getElementById('tsk-title').value = title;
+      document.getElementById('tsk-assignee').value = assignee;
+      document.getElementById('tsk-priority').value = priority;
+      document.getElementById('tsk-date').value = date ? date.split('T')[0] : '';
+      document.getElementById('tsk-status').value = status;
+      document.getElementById('tsk-desc').value = desc;
+    }
+
+    function closeTaskFormModal() {
+      document.getElementById('modal-task-form').classList.add('hidden');
+    }
+
+    const taskFormSubmit = document.getElementById('task-input-form');
+    taskFormSubmit.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('task-form-id').value;
+      const taskTitle = document.getElementById('tsk-title').value;
+      const assignedEmployee = document.getElementById('tsk-assignee').value;
+      const priority = document.getElementById('tsk-priority').value;
+      const dueDate = document.getElementById('tsk-date').value;
+      const status = document.getElementById('tsk-status').value;
+      const description = document.getElementById('tsk-desc').value;
+
+      const endpoint = id ? `${API_BASE}/tasks/${id}` : `${API_BASE}/tasks`;
+      const method = id ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(endpoint, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify({ taskTitle, assignedEmployee, priority, dueDate, status, description })
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(id ? 'Task successfully updated.' : 'Task delegates operations successfully.', true);
+          closeTaskFormModal();
+          loadTasks();
+        } else {
+          showToast(data.error || 'Failed to delegate task.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error delegating task.', false);
+      }
+    });
+
+    async function markTaskComplete(id) {
+      try {
+        const res = await fetch(`${API_BASE}/tasks/${id}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify({ status: 'Completed' })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Task marked complete!', true);
+          loadTasks();
+        } else {
+          showToast(data.error || 'Failed to complete task.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error updating task status.', false);
+      }
+    }
+
+    async function deleteTask(id) {
+      const confirmDelete = confirm('Are you sure you want to permanently delete this task?');
+      if (!confirmDelete) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/tasks/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Task permanently deleted.', true);
+          loadTasks();
+        } else {
+          showToast(data.error || 'Failed to delete task.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error during task deletion.', false);
+      }
+    }
+
+
+    // ══════════════════ PANEL CONTROLLER: 5. EMPLOYEE MANAGEMENT ══════════════════
+    async function loadEmployees() {
+      const grid = document.getElementById('employees-grid');
+      
+      try {
+        const res = await fetch(`${API_BASE}/employees`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.employees) {
+          if (data.employees.length === 0) {
+            grid.innerHTML = `<div class="col-span-3 text-center py-10 text-[#ede9e0]/40 italic">Operations directory is empty. Add a member below.</div>`;
+            return;
+          }
+          
+          grid.innerHTML = '';
+          data.employees.forEach(emp => {
+            const card = document.createElement('div');
+            card.className = 'glass-card p-6 rounded-xl border border-[#d4af37]/15 hover:border-[#d4af37]/35 hover:scale-[1.01] transition-all flex flex-col justify-between';
+            card.innerHTML = `
+              <div class="flex gap-4 items-start pb-4 border-b border-[#d4af37]/10">
+                <div class="w-14 h-14 rounded-full border border-[#d4af37]/30 bg-black/40 overflow-hidden shrink-0">
+                  <img src="${emp.profileImage}" class="w-full h-full object-cover" alt="${emp.name}" />
+                </div>
+                <div class="min-w-0">
+                  <h4 class="font-headline-md text-base text-[#ede9e0] truncate">${emp.name}</h4>
+                  <p class="text-[10px] text-[#d4af37] font-semibold uppercase tracking-widest mt-0.5 truncate">${emp.designation}</p>
+                  <span class="px-2 py-0.5 rounded border text-[8px] font-bold uppercase tracking-widest mt-2 inline-block ${getStatusColor(emp.status)}">${emp.status}</span>
+                </div>
+              </div>
+              
+              <div class="py-4 space-y-2 text-xs font-label-sm">
+                <div class="flex items-center gap-2 text-[#ede9e0]/70">
+                  <span class="material-symbols-outlined text-sm text-[#d4af37]">mail</span>
+                  <a href="mailto:${emp.email}" class="hover:underline hover:text-[#d4af37] truncate">${emp.email}</a>
+                </div>
+                <div class="flex items-center gap-2 text-[#ede9e0]/70">
+                  <span class="material-symbols-outlined text-sm text-[#d4af37]">phone</span>
+                  <a href="tel:${emp.phone}" class="hover:underline hover:text-[#d4af37]">${emp.phone || 'No phone'}</a>
+                </div>
+              </div>
+              
+              <div class="flex justify-end gap-3 border-t border-[#d4af37]/10 pt-4">
+                <button onclick="editEmployeeSetup('${emp._id}', '${escapeHtml(emp.name)}', '${emp.email}', '${escapeHtml(emp.designation)}', '${emp.phone}', '${emp.profileImage}', '${emp.status}')" class="border border-[#d4af37]/30 px-3.5 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-[#d4af37] hover:bg-[#d4af37]/10 transition-colors">Edit Details</button>
+                <button onclick="deleteEmployee('${emp._id}')" class="border border-red-500/30 px-3.5 py-1.5 rounded text-[9px] font-label-sm uppercase tracking-wider text-red-400 hover:bg-red-500/10 transition-colors">Delete</button>
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error syncing employee directory.', false);
+      }
+    }
+
+    // Modal employee triggers
+    function openEmployeeFormModal() {
+      const modal = document.getElementById('modal-employee-form');
+      const form = document.getElementById('employee-input-form');
+      document.getElementById('employee-form-title').textContent = 'Register Operations Employee';
+      document.getElementById('emp-form-id').value = '';
+      form.reset();
+      modal.classList.remove('hidden');
+    }
+
+    function editEmployeeSetup(id, name, email, designation, phone, photo, status) {
+      openEmployeeFormModal();
+      document.getElementById('employee-form-title').textContent = 'Edit Employee Details';
+      document.getElementById('emp-form-id').value = id;
+      document.getElementById('emp-name').value = name;
+      document.getElementById('emp-email').value = email;
+      document.getElementById('emp-role').value = designation;
+      document.getElementById('emp-phone').value = phone;
+      document.getElementById('emp-photo').value = photo;
+      document.getElementById('emp-status').value = status;
+    }
+
+    function closeEmployeeFormModal() {
+      document.getElementById('modal-employee-form').classList.add('hidden');
+    }
+
+    const employeeFormSubmit = document.getElementById('employee-input-form');
+    employeeFormSubmit.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const id = document.getElementById('emp-form-id').value;
+      const name = document.getElementById('emp-name').value;
+      const email = document.getElementById('emp-email').value;
+      const designation = document.getElementById('emp-role').value;
+      const phone = document.getElementById('emp-phone').value;
+      const profileImage = document.getElementById('emp-photo').value;
+      const status = document.getElementById('emp-status').value;
+
+      const endpoint = id ? `${API_BASE}/employees/${id}` : `${API_BASE}/employees`;
+      const method = id ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(endpoint, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify({ name, email, designation, phone, profileImage, status })
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(id ? 'Employee registered successfully.' : 'Employee added successfully.', true);
+          closeEmployeeFormModal();
+          loadEmployees();
+        } else {
+          showToast(data.error || 'Failed to save employee profile.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error during employee saving.', false);
+      }
+    });
+
+    async function deleteEmployee(id) {
+      const confirmDelete = confirm('Are you sure you want to permanently delete this employee?');
+      if (!confirmDelete) return;
+
+      try {
+        const res = await fetch(`${API_BASE}/employees/${id}`, {
+          method: 'DELETE',
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Employee deleted successfully.', true);
+          loadEmployees();
+        } else {
+          showToast(data.error || 'Failed to delete employee.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error during employee deletion.', false);
+      }
+    }
+
+
+    // ══════════════════ PANEL CONTROLLER: 6. ANALYTICS PAGE ══════════════════
+    async function loadAnalyticsPanel() {
+      try {
+        const res = await fetch(`${API_BASE}/analytics`, {
+          headers: { 'Authorization': `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        
+        if (data.success && data.data) {
+          const stats = data.data;
+          
+          document.getElementById('analytics-revenue').textContent = `$${stats.totalRevenue.toLocaleString()}`;
+          document.getElementById('analytics-completion-rate').textContent = `${stats.completionRate}%`;
+          document.getElementById('analytics-total-events').textContent = `${stats.totalEvents} Scheduled`;
+
+          // RENDER SVG BAR CHART: Monthly trends
+          const monthlyContainer = document.getElementById('chart-monthly-container');
+          monthlyContainer.innerHTML = '';
+          
+          const maxInqs = Math.max(...stats.monthlyInquiries.map(item => item.inquiries), 4);
+          
+          stats.monthlyInquiries.forEach(item => {
+            const percent = Math.round((item.inquiries / maxInqs) * 100);
+            
+            const bar = document.createElement('div');
+            bar.className = 'flex-1 flex flex-col items-center gap-2 group';
+            bar.innerHTML = `
+              <span class="text-[9px] font-bold text-[#d4af37] opacity-0 group-hover:opacity-100 transition-opacity select-none mb-1">${item.inquiries}</span>
+              <div class="w-12 bg-gradient-to-t from-[#c5a028] to-[#f5d76e] rounded-sm transition-all duration-1000 flex items-center justify-center shadow-lg border border-[#f5d76e]/20" style="height: ${percent}%">
+                <span class="text-[9px] text-[#0c0b09] font-extrabold select-none">${item.inquiries > 0 ? item.inquiries : ''}</span>
+              </div>
+              <span class="text-[9px] text-[#ede9e0]/50 font-bold mt-1 uppercase tracking-wider">${item.month}</span>
+            `;
+            monthlyContainer.appendChild(bar);
+          });
+
+          // RENDER SVG DONUT/PIE CHART: Showcase Portfolio Breakdown
+          const donutContainer = document.getElementById('chart-categories-container');
+          donutContainer.innerHTML = '';
+          
+          const totalVal = stats.eventCategories.reduce((acc, curr) => acc + curr.value, 0);
+          
+          if (totalVal === 0) {
+            donutContainer.innerHTML = `<p class="text-xs text-[#ede9e0]/40 italic py-10">Add showcase events to display metrics.</p>`;
+            return;
+          }
+
+          // Build dynamic SVG pie chart natively
+          let accumulatedPercentage = 0;
+          const slices = stats.eventCategories.map((item, index) => {
+            const percentage = (item.value / totalVal) * 100;
+            const strokeDashOffset = 100 - accumulatedPercentage;
+            accumulatedPercentage += percentage;
+            
+            // Tailored gold luxury color scheme slices
+            const colors = ['#ffe088', '#d4af37', '#b7b3a9', '#4d4635'];
+            const sliceColor = colors[index % colors.length];
+
+            return {
+              name: item.name,
+              value: item.value,
+              percent: Math.round(percentage),
+              color: sliceColor,
+              offset: strokeDashOffset
+            };
+          });
+
+          // Build SVG elements code
+          const svgCode = `
+            <div class="flex flex-col md:flex-row items-center gap-8 w-full justify-center">
+              <svg width="180" height="180" viewBox="0 0 32 32" class="rounded-full shadow-2xl border border-[#d4af37]/20 select-none">
+                <circle cx="16" cy="16" r="16" fill="#070605" />
+                ${slices.map(slice => `
+                  <circle cx="16" cy="16" r="15.91549430918954" 
+                          fill="transparent" 
+                          stroke="${slice.color}" 
+                          stroke-width="1.8" 
+                          stroke-dasharray="${slice.percent} 100" 
+                          stroke-dashoffset="${slice.offset}" />
+                `).join('')}
+                <circle cx="16" cy="16" r="11" fill="#0c0b09" border="1px" />
+                <text x="16" y="16.5" font-family="'Bodoni Moda', serif" font-size="2.4" fill="#d4af37" font-weight="extrabold" text-anchor="middle" letter-spacing="-0.02em">AURELIAN</text>
+              </svg>
+              
+              <div class="flex flex-col gap-3 font-label-sm text-[10px]">
+                ${slices.map(slice => `
+                  <div class="flex items-center gap-3">
+                    <span class="w-3 h-3 rounded-full block border border-[#f5d76e]/20" style="background-color: ${slice.color}"></span>
+                    <span class="text-[#ede9e0]/60 uppercase tracking-widest font-semibold">${slice.name}:</span>
+                    <span class="text-[#d4af37] font-extrabold text-xs">${slice.value} (${slice.percent}%)</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          
+          donutContainer.innerHTML = svgCode;
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Error compiling analytics charts.', false);
+      }
+    }
+
+
+    // ══════════════════ PANEL CONTROLLER: 7. PROFILE SETTINGS ══════════════════
+    async function loadSettingsPanel() {
+      // Pre-populate details from stored session user
+      const storedUser = localStorage.getItem('auth_user');
+      if (storedUser) {
+        try {
+          const userObj = JSON.parse(storedUser);
+          document.getElementById('settings-name').value = userObj.name || '';
+          document.getElementById('settings-email').value = userObj.email || '';
+          document.getElementById('settings-password').value = '';
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    const settingsSubmit = document.getElementById('settings-profile-form');
+    settingsSubmit.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('settings-name').value;
+      const email = document.getElementById('settings-email').value;
+      const password = document.getElementById('settings-password').value;
+
+      const body = { name, email };
+      if (password) body.password = password;
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/profile`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${AUTH_TOKEN}`
+          },
+          body: JSON.stringify(body)
+        });
+        
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Administrative profile settings updated successfully.', true);
+          
+          // Re-update localstorage with updated details
+          localStorage.setItem('auth_user', JSON.stringify(data.user));
+          document.getElementById('user-greeting').textContent = `Welcome, ${data.user.name}`;
+          
+          // Reset password input
+          document.getElementById('settings-password').value = '';
+        } else {
+          showToast(data.error || 'Failed to update administrative profile settings.', false);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Connection error updating profile settings.', false);
+      }
+    });
+
   </script>
 </body>
 </html>
